@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#142739">
 <title>Volleyball Rotation Planner</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/volleyball-192.png">
+<link rel="apple-touch-icon" href="./icons/volleyball-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="VB Planner">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Volleyball Planner">
+
 <style>
 :root{--navy:#142739;--navy2:#213950;--blue:#187db2;--blue-light:#e4f4fb;--ink:#162636;--muted:#5c6c7b;--line:#d7e1e8;--bg:#f3f7fa;--white:#fff;--green:#227f70;--court:#efc88e;--setter:#127b68;--outside:#246ca9;--middle:#8456a1;--radius:17px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.45}button,input,select{font:inherit}button,select{cursor:pointer}button{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #49abe0;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.4}input,select{min-width:0;max-width:100%}.shell{max-width:1250px;margin:0 auto;padding:20px 17px 48px}.top{background:linear-gradient(125deg,#132537 0%,#1c4158 100%);color:white;padding:24px 28px;border-radius:20px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:850;color:#a8dced;margin:0 0 4px}.top h1{font-size:clamp(23px,3.6vw,35px);letter-spacing:-.035em;line-height:1.1;margin:0}.top p{max-width:670px;margin:8px 0 0;color:#d8e8f3;font-size:14px}.auto{display:flex;align-items:center;gap:7px;font-size:12px;color:#bdebdc;background:#ffffff16;border:1px solid #ffffff28;padding:9px 12px;border-radius:100px;white-space:nowrap}.dot{width:8px;height:8px;background:#5be3ba;border-radius:50%}.intro{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 1px 14px;flex-wrap:wrap}.intro strong{font-weight:800}.intro small{color:var(--muted)}.gridMain{display:grid;grid-template-columns:minmax(310px,.93fr) minmax(340px,1.07fr);gap:17px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 11px #1a34540a;overflow:hidden}.panelHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:19px 20px 12px}.panelHead h2,.overviewHead h2{margin:0;font-size:20px;letter-spacing:-.025em}.panelHead p,.overviewHead p{margin:4px 0 0;color:var(--muted);font-size:13px}.step{font-weight:800;color:var(--blue);background:var(--blue-light);padding:5px 9px;border-radius:9px;font-size:12px}.pad{padding:0 20px 20px}.panelDivider{height:1px;background:var(--line);margin:17px -20px}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.btn{border-radius:10px;padding:10px 13px;min-height:43px;font-weight:750;font-size:13px;border:1px solid var(--line);background:white;color:var(--ink)}.btn:hover:not(:disabled){border-color:#99bdcf;background:#f3fbff}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.primary:hover:not(:disabled){background:#096699}.btn.ghost{background:#eef4f8}.btn.small{min-height:35px;padding:7px 10px}.btn.danger{color:#aa3449}.hint{font-size:12px;color:var(--muted)}.setupCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}.slotCard{background:var(--navy);color:white;border-radius:12px;padding:11px 10px 12px;min-width:0}.slotTop{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:8px}.roleChip{font-weight:850;font-size:12px;letter-spacing:.02em}.zoneChip{font-size:10px;color:#c2d3df}.slotCard select{width:100%;font-size:12.5px;padding:9px 6px;border-radius:8px;border:1px solid #abc1ce;background:white;color:#192d3b;text-overflow:ellipsis}.slotCard .slotHelp{color:#bacbd7;font-size:10px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.legend{display:flex;flex-wrap:wrap;gap:11px 16px;margin-top:12px;color:var(--muted);font-size:12px}.legend span{display:inline-flex;align-items:center;gap:6px}.splot{height:9px;width:9px;border-radius:50%;display:inline-block}.notes{background:#edf6fa;border:1px solid #d4e7f0;padding:12px 13px;border-radius:11px;font-size:12.5px;color:#315467;margin-top:15px}.rosterDetails{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:#f9fbfd;overflow:hidden}.rosterDetails summary{padding:13px;cursor:pointer;list-style:none;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}.rosterDetails summary::-webkit-details-marker{display:none}.rosterDetails summary:after{content:'▾';color:var(--blue)}.rosterDetails[open] summary{border-bottom:1px solid var(--line)}.rosterDetails[open] summary:after{content:'▴'}.rosterEditor{padding:10px 12px 13px}.rosterRow{display:grid;grid-template-columns:28px minmax(0,1fr) 65px;gap:8px;align-items:center;margin-bottom:8px}.rosterRow label{font-size:12px;color:var(--muted)}.rosterRow input{width:100%;border:1px solid #bdccd6;border-radius:8px;padding:9px 8px;background:white;font-size:14px}.rosterHeader{display:grid;grid-template-columns:28px minmax(0,1fr) 65px;gap:8px;margin:0 0 7px;color:var(--muted);font-size:11px;font-weight:800}.benchStrip{margin-top:10px;font-size:12px;color:var(--muted)}.benchNames{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.benchTag{font-size:11px;background:#edf2f6;border:1px solid #d7e2ea;border-radius:9px;padding:4px 7px;color:#28445b}.rotationRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:0 18px 10px}.rotateNav{display:flex;gap:5px;flex-wrap:wrap}.rbtn{border:1px solid #bdced8;border-radius:100px;background:#f2f6f9;color:#315065;width:40px;height:40px;font-size:13px;font-weight:850}.rbtn.active{background:var(--blue);border-color:var(--blue);color:#fff}.direction{display:flex;gap:7px}.direction .btn{min-height:40px}.courtArea{padding:0 18px 13px}.courtFrame{background:#fbfdff;border:1px solid var(--line);border-radius:13px;padding:11px;position:relative}.courtFrame svg{display:block;width:100%;max-width:490px;margin:0 auto;height:auto}.badgeLine{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:9px 0 4px}.setterFlag{background:#e0f6ec;color:#156a55;font-size:12px;font-weight:850;border-radius:8px;padding:8px 10px}.sideFlag{font-size:11px;color:var(--muted)}.subPanel{margin:6px 18px 18px;padding:14px;background:#f5f9fb;border:1px solid var(--line);border-radius:13px}.subPanel h3{margin:0 0 5px;font-size:16px}.subPanel p{font-size:12px;color:var(--muted);margin:0 0 12px}.subFields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:700}.field select{min-height:43px;background:white;border:1px solid #bccdda;border-radius:8px;padding:8px;color:var(--ink);font-size:13px}.subList{margin-top:12px;display:flex;flex-direction:column;gap:7px}.subRecord{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;background:white;border:1px solid var(--line);padding:8px 9px;border-radius:8px}.subRecord button{border:0;background:#f9e8eb;color:#a92740;border-radius:7px;padding:6px 9px;min-height:34px;font-size:12px;font-weight:800}.overview{margin-top:20px}.overviewHead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:13px}.sixGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.miniCard{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;min-width:0;text-align:left;transition:background .15s,border-color .15s;cursor:pointer}.miniCard:hover{background:#f5fbff}.miniCard.selected{border-color:var(--blue);box-shadow:0 0 0 2px #187db21c}.miniTop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}.miniTop strong{font-size:14px}.miniTop span{font-size:10px;color:var(--muted)}.miniCourt{border:2px solid #c09d69;background:#f2d7aa;border-radius:6px;overflow:hidden;padding:11px 7px 7px;position:relative}.miniNet{position:absolute;left:0;right:0;top:0;height:5px;background:#31495a}.mini10{position:absolute;left:0;right:0;top:49%;border-top:2px dashed #fff;opacity:.85;pointer-events:none}.miniPlayers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:19px;column-gap:2px;position:relative}.miniSpot{text-align:center;min-width:0}.miniRole{display:inline-flex;justify-content:center;align-items:center;width:30px;height:30px;border:2px solid white;box-shadow:0 0 0 1px #26384d24;border-radius:50%;background:var(--outside);color:white;font-size:10px;font-weight:850}.miniRole.setter{background:var(--setter)}.miniRole.middle{background:var(--middle)}.miniName{font-size:10px;color:#263442;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}.miniFoot{font-size:11px;color:#607383;margin-top:8px;display:flex;gap:6px;justify-content:space-between}.miniFoot strong{color:#186b55}.tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}.tools .btn{min-height:42px}.toast{margin:12px 0 0;border-radius:9px;padding:10px 12px;font-size:13px;display:none}.toast.show{display:block}.toast.good{background:#e5f7ed;color:#23664a}.toast.bad{background:#fff0ee;color:#a83d35}.footer{text-align:center;font-size:12px;color:#728290;margin-top:18px}.noWrap{white-space:nowrap}
@@ -193,24 +202,52 @@
   .printRotationPage, .printView > h3, .printView .formationCourt, .printView .formationCircle, .printView .formationWood, .printView .formationFirst, .printView .formationAlt, .printView .formationServerBand { -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
 }
 
+/* Starting-six cards now show the actual selected rotation, net at top. */
+.startCourtGuide{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#294d64;margin-top:13px}
+.startCourtGuide strong{font-size:14px;color:#1a4359}
+.startCourtGuide span{font-size:11px;color:#647b8b}
+.startCourtNet{margin:9px 0 0;padding:4px 0 3px;border-top:5px solid #284557;text-align:center;color:#46677e;font-weight:850;letter-spacing:.12em;font-size:11px}
+.startCourtNet+.setupCards{margin-top:6px}
+.startCourtEnd{text-align:center;margin-top:8px;border-bottom:2px solid #a5bccb;padding:0 0 4px;color:#657b8b;letter-spacing:.08em;font-size:10px;font-weight:800}
+/* Keep the selected starting rotation visible on mobile and desktop. */
+.startRotationPanel{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 13px;margin-top:14px;border:1px solid #b9dbea;border-radius:12px;background:#eaf6fc}
+.startRotationPanel .startRotationCopy{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#244961}
+.startRotationPanel{flex-wrap:wrap;align-items:center}
+.startRotationChoices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;flex:1;min-width:min(100%,270px)}
+.startRotationChoices button{min-height:46px;min-width:0;cursor:pointer;border:1px solid #a4c1d1;background:#fff;color:#26495e;border-radius:10px;font:800 15px inherit;font-weight:800;font-size:15px;transition:background-color .12s ease, border-color .12s ease}
+.startRotationChoices button[aria-pressed="true"]{background:#167da9;border-color:#167da9;color:#fff;box-shadow:inset 0 0 0 1px #167da9}
+.startRotationChoices button:focus-visible{outline:3px solid #d48427;outline-offset:2px}
+.gameWelcomeActions .gameRotationChoice{flex-basis:100%}
+.gameRotationChoice .startRotationChoices{margin-top:9px;max-width:510px}
+@media(max-width:400px){.startRotationChoices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gameWelcomeActions{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:10px 0}
+.gameWelcomeActions .gameField{min-width:170px;max-width:240px}
+.gameWelcomeActions .controls{align-items:center}
+@media(max-width:540px){.startRotationPanel{flex-direction:column;align-items:stretch}.startRotationChoices{width:100%}.gameWelcomeActions,.gameWelcomeActions .gameField{width:100%;max-width:none}.gameWelcomeActions .controls{width:100%}.gameWelcomeActions .controls .btn{flex:1}}
+@media print{.startRotationPanel,.gameWelcomeActions{display:none!important}}
 </style>
 </head>
 <body>
 <div class="shell" id="planner">
   <header class="top">
-    <div><div class="eyebrow">Team lineup workspace</div><h1>Volleyball Rotation Planner</h1><p>Build your 4–2 lineup, set custom Serve and Serve Receive positions, and manage game-day substitutions.</p></div>
-    <div class="auto"><span class="dot"></span><span id="saveLabel">Saved in this browser</span></div>
+    <div><div class="eyebrow">Team lineup workspace</div><h1>Volleyball Rotation Planner</h1><p>Build your 4–2 lineup, choose the starting rotation for every set, and manage game-day substitutions.</p></div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="auto"><span class="dot"></span><span id="saveLabel">Saved in this browser</span></div><button class="btn small no-print" type="button" id="installAppHelp" aria-label="Install Volleyball Planner on phone" style="border-color:#bfd5e3;background:#e6f4fa;color:#18394c">Install app</button></div>
   </header>
   <div class="intro"><div><strong>A 4–2 uses two setters opposite each other.</strong> Players rotate through their legal court spots—not defensive base.</div><small>Zone rotation: 1 → 6 → 5 → 4 → 3 → 2 → 1</small></div>
 
   <nav class="modePicker no-print" aria-label="Planner mode"><button class="btn chosen" type="button" id="modePlan" aria-pressed="true">Plan lineup</button><button class="btn" type="button" id="modeGame" aria-pressed="false">Game Day · Live court</button></nav>
   <main id="planMain" class="gridMain">
     <section class="panel" aria-label="Choose players and starting six">
-      <div class="panelHead"><div><h2>Starting six</h2><p>Choose any six players. Setters start in 4 and 1; outsides start in 2 and 5.</p></div><span class="step">STEP 1</span></div>
+      <div class="panelHead"><div><h2>Starting six</h2><p>Choose your six once, then select which rotation they begin in each set.</p></div><span class="step">STEP 1</span></div>
       <div class="pad">
-        <div id="starterCards" class="setupCards" aria-label="Starting court positions"></div><div class="controls" style="margin-top:11px;justify-content:space-between"><span id="starterStatus" class="hint" role="status" aria-live="polite">Choose any six athletes</span><button type="button" class="btn small ghost" id="clearStarters">Clear starting six</button></div>
+        <div class="startRotationPanel"><div class="startRotationCopy"><strong>Starting rotation for your next set</strong><span class="hint">Tap R1–R6 to move all six girls into their court positions below.</span></div><div id="startRotationButtons" class="startRotationChoices" role="group" aria-label="Choose starting rotation in lineup setup"></div></div>
+        <div class="startCourtGuide"><strong id="startCourtLabel">Rotation 1 starting positions</strong><span>Front row nearest net</span></div>
+        <div class="startCourtNet" aria-hidden="true">NET</div>
+        <div id="starterCards" class="setupCards" aria-label="Starting court positions, net at top"></div>
+        <div class="startCourtEnd" aria-hidden="true">BACK OF COURT</div>
+        <div class="controls" style="margin-top:11px;justify-content:space-between"><span id="starterStatus" class="hint" role="status" aria-live="polite">Choose any six athletes</span><button type="button" class="btn small ghost" id="clearStarters">Clear starting six</button></div>
         <div class="legend"><span><i class="splot" style="background:var(--setter)"></i> S = setter</span><span><i class="splot" style="background:var(--outside)"></i> OH = outside</span><span><i class="splot" style="background:var(--middle)"></i> MB = middle</span><span><i class="splot" style="background:#d55e85"></i> L = libero</span></div>
-        <div class="notes"><strong>Front row:</strong> Zones 4, 3, 2 (at the net). <strong>Back row:</strong> Zones 5, 6, 1. Setters start opposite in Zones 4 and 1. Outsides start in Zones 2 and 5. Every rotation follows the numbered court positions, not defensive base.</div>
+        <div class="notes"><strong>Front row:</strong> Zones 4, 3, 2 (at the net). <strong>Back row:</strong> Zones 5, 6, 1. In Rotation 1, setters are opposite in Zones 4 and 1; outsides start in Zones 2 and 5. Choose another starting rotation above to see the same girls move to their new court spots. These are rotational positions, not defensive base.</div>
         <details id="rosterDetails" class="rosterDetails"><summary>Enter / change player names &amp; jersey numbers</summary><div class="rosterEditor"><div class="rosterHeader"><span>#</span><span>Player name</span><span>Jersey</span></div><div id="rosterRows"></div><div class="controls"><button type="button" class="btn small ghost" id="addPlayer">+ Add player</button><button type="button" class="btn small" id="removePlayer">Remove last player</button></div><div class="hint" style="margin-top:9px">Names automatically update on the court and in every rotation. Select any six roster members in the dropdowns above. Selecting a girl already in another spot swaps their places. Changing these starters during a live set only affects the next set, not the live court.</div></div></details>
         <div class="liberoSetup" aria-label="Choose two liberos">
           <div class="liberoHead"><strong>Assign your two liberos</strong><span class="hint">Optional</span></div>
@@ -260,12 +297,12 @@
 <section id="gameMode" hidden aria-label="Game day live lineup">
   <div id="gameWelcome" class="gameIntro">
     <strong id="gameWelcomeHeading">Ready to set your lineup?</strong>
-    <p>Set the six starters in <b>Plan lineup</b>, then start a set here. Your regular lineup plan stays unchanged while you track subs live. Select L1/L2 separately when a back-row middle is replaced.</p>
-    <div class="controls"><button type="button" class="btn" id="goPlan">Edit starting six</button><button type="button" class="btn primary" id="startGame">Start Set 1</button></div>
+    <p>Set your six starters once in <b>Plan lineup</b>. Select your starting rotation below, then start the set. Future sets can reuse these six with a clean score, substitutions, and rotation count.</p>
+    <div class="gameWelcomeActions"><div class="gameRotationChoice"><strong>Choose your starting rotation</strong><div id="gameStartRotationButtons" class="startRotationChoices" role="group" aria-label="Choose starting rotation for the new set"></div></div><div class="controls"><button type="button" class="btn" id="goPlan">Edit starting six</button><button type="button" class="btn primary" id="startGame">Start Set 1</button><button type="button" class="btn danger newGameClearSubs">New game · clear all subs</button></div></div>
     <div id="gameStartHint" class="hint" role="status" aria-live="polite" style="margin-top:9px"></div>
   </div>
   <div id="gameActive" hidden>
-    <div class="gameBanner"><div><strong>LIVE · <span id="liveSetLabel">Set 1</span></strong><p>Tap Next rotation only when your team wins the serve back. Substitutions update the current court immediately.</p></div><div class="gameActionBar"><button type="button" class="btn small" id="finishSet">Finish set · prepare next</button><button type="button" class="btn small" id="gameExport">Save match file ↓</button></div></div>
+    <div class="gameBanner"><div><strong>LIVE · <span id="liveSetLabel">Set 1</span></strong><p>Tap Next rotation when your team wins the serve back. New set keeps your saved six but resets live changes.</p></div><div class="gameActionBar"><button type="button" class="btn small primary" id="newSetKeepLineup">New set · keep lineup</button><button type="button" class="btn small" id="finishSet">Finish set · choose next</button><button type="button" class="btn small danger newGameClearSubs">New game · clear subs</button><button type="button" class="btn small" id="gameExport">Save match file ↓</button></div></div>
     <div class="gameTop">
       <section class="panel gamePaper" aria-label="Live game court">
         <div class="gameSummary"><div class="gamePill"><small>Set</small><b id="gameSet">1</b></div><div class="gamePill"><small>Rotation</small><b id="gameRot">1 of 6</b></div><div class="gamePill"><small>Regular subs</small><b id="gameSubCount">0</b></div></div>
@@ -289,7 +326,7 @@
     </div>
     <section class="overview gameSixGrid" aria-label="Next six live rotations"><div class="overviewHead"><div><h2>Next six rotations</h2><p>A live projection with your current players. Future substitutions and libero changes are not assumed. The current player appears above their possible substitutes.</p></div><span class="step">LIVE PREVIEW</span></div><nav id="gameFormationTabs" class="formationTabs no-print" aria-label="Live court views"><button type="button" class="formationTab active" data-game-formation="rotation" aria-pressed="true">Rotationally</button><button type="button" class="formationTab" data-game-formation="serve" aria-pressed="false">Serve</button><button type="button" class="formationTab" data-game-formation="receive" aria-pressed="false">Serve Receive</button></nav><p id="gameFormationHint" class="formationLiveHint" hidden>These are your saved Serve / Receive diagrams with the players and movement arrows for each rotation. To edit the arrows, positions, or listed names, switch to Plan lineup.</p><div id="gameSixGrid" class="sixGrid"></div><div id="gameFormations" class="formationMiniGrid" hidden></div></section>
   </div>
-  <div class="gameReview"><h3>Match controls</h3><div class="gameInlineActions"><button id="gameDownload" class="btn primary" type="button">↓ Download match backup</button><button id="gameLoad" class="btn" type="button">↑ Load match backup</button><button id="gameResetMatch" class="btn danger" type="button">New match (reset sets)</button><input id="gameLoadInput" type="file" accept=".json,application/json" hidden></div><div id="gameArchives"></div><p class="gameHelp">Game progress saves in this browser when supported. Download a backup before a match and between sets, especially when changing devices. This does not enforce USAV/NFHS substitution or libero-entry rules.</p></div>
+  <div class="gameReview"><h3>Match controls</h3><div class="gameInlineActions"><button id="gameDownload" class="btn primary" type="button">↓ Download match backup</button><button id="gameLoad" class="btn" type="button">↑ Load match backup</button><button id="gameResetMatch" class="btn danger newGameClearSubs" type="button">New game · clear all subs</button><input id="gameLoadInput" type="file" accept=".json,application/json" hidden></div><div id="gameArchives"></div><p class="gameHelp">Game progress saves in this browser when supported. Download a backup before a match and between sets, especially when changing devices. This does not enforce USAV/NFHS substitution or libero-entry rules.</p></div>
 </section>
 
   <div id="planFooter" class="footer">The names under players are possible replacements, not automatic substitutions. Use “Make a substitution” to put someone into the game. This is a lineup planning tool. It does not enforce league-specific libero or substitution rules. Serve and Serve Receive diagrams are adjustable illustrations; verify all overlap rules before a match.</div>
@@ -316,7 +353,7 @@
   ];
   const COLORS={setter:'#127b68',outside:'#246ca9',middle:'#8456a1',libero:'#bd4872'};
   const STORE_KEY='volleyball-42-lineup-planner-2026-v1';
-  const defaultState=()=>({version:5,spotAlternates:Object.fromEntries(SLOTS.map(s=>[s.id,[]])),formationPositions:{serve:{},receive:{}},formationBackups:{},formationBackupsByRotation:{rotation:{},serve:{},receive:{}},formationHiddenByRotation:{rotation:{}},formationArrows:{serve:{},receive:{}},roster:Array.from({length:12},(_,i)=>({id:'a'+(i+1),name:'',jersey:''})),starters:Object.fromEntries(SLOTS.map(s=>[s.id,''])),subs:{},liberos:{l1:'',l2:''},liberoByRotation:{},rotation:1});
+  const defaultState=()=>({version:5,spotAlternates:Object.fromEntries(SLOTS.map(s=>[s.id,[]])),formationPositions:{serve:{},receive:{}},formationBackups:{},formationBackupsByRotation:{rotation:{},serve:{},receive:{}},formationHiddenByRotation:{rotation:{}},formationArrows:{serve:{},receive:{}},roster:Array.from({length:12},(_,i)=>({id:'a'+(i+1),name:'',jersey:''})),starters:Object.fromEntries(SLOTS.map(s=>[s.id,''])),subs:{},liberos:{l1:'',l2:''},liberoByRotation:{},rotation:1,startRotation:1});
   const roleName=s=>s.role.replace(/([A-Z]+)(\d)/,'$1 $2');
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   function isValidRosterId(id){return state.roster.some(p=>p.id===id)}
@@ -412,8 +449,9 @@
       formationHiddenByRotation.rotation[r]={};
       for(const slot of SLOTS)if(raw[slot.id]===true)formationHiddenByRotation.rotation[r][slot.id]=true;
     }
-    const result={version:6,roster,starters,subs,liberos,liberoByRotation,spotAlternates,formationPositions,formationBackups,formationBackupsByRotation,formationHiddenByRotation,formationArrows,rotation:Number(value.rotation)||1};
+    const result={version:7,roster,starters,subs,liberos,liberoByRotation,spotAlternates,formationPositions,formationBackups,formationBackupsByRotation,formationHiddenByRotation,formationArrows,rotation:Number(value.rotation)||1,startRotation:Number(value.startRotation)||1};
     result.rotation=Math.min(6,Math.max(1,Math.round(result.rotation)));
+    result.startRotation=Math.min(6,Math.max(1,Math.round(result.startRotation)));
     const states=simulate(result);if(states.some(v=>v.invalid.length))throw Error('Substitutions cause duplicate players on the court.');
     return result;
   }
@@ -459,13 +497,20 @@
   function msg(text,bad=false){const el=$('toast');el.textContent=text;el.className='toast show '+(bad?'bad':'good')}
   function clearMsg(){$('toast').className='toast';$('toast').textContent=''}
   function renderStarterCards(){
+    // Draw the selected rotation, not just Rotation 1: the player remains
+    // assigned to her lineup slot as the slot travels clockwise around court.
+    const selectedRotation=state.startRotation||1;
+    const turns=selectedRotation-1;
     $('starterCards').innerHTML=[4,3,2,5,6,1].map(z=>{
-      const slot=SLOTS.find(s=>s.zone===z);
+      const slot=SLOTS.find(s=>nextZone(s.zone,turns)===z);
+      if(!slot)return '';
       const options='<option value="">Select athlete</option>'+state.roster.map(p=>`<option value="${escapeHtml(p.id)}" ${state.starters[slot.id]===p.id?'selected':''}>${escapeHtml(playerName(p.id))}</option>`).join('');
-      return `<div class="slotCard"><div class="slotTop"><span class="roleChip">${slot.role}</span><span class="zoneChip">${z}</span></div><select data-slot="${slot.id}" aria-label="Starting player ${slot.role}, position ${z}">${options}</select><div class="slotHelp">${[2,3,4].includes(z)?'Front row':'Back row'}</div></div>`;
+      return `<div class="slotCard" data-court-zone="${z}" data-lineup-slot="${slot.id}"><div class="slotTop"><span class="roleChip">${slot.role}</span><span class="zoneChip">Zone ${z}</span></div><select data-slot="${slot.id}" aria-label="${slot.role}, zone ${z}, Rotation ${selectedRotation}">${options}</select><div class="slotHelp">${[2,3,4].includes(z)?'Front row':'Back row'}</div></div>`;
     }).join('');
+    $('startCourtLabel').textContent=`Rotation ${selectedRotation} starting positions`;
     const count=Object.values(state.starters).filter(Boolean).length;
-    $('starterStatus').textContent=count===6?'Starting six selected':`${count} of 6 starting spots filled`;
+    $('starterStatus').textContent=count===6?`All six selected — shown in Rotation ${selectedRotation}`:`${count} of 6 spots filled — showing Rotation ${selectedRotation}`;
+    syncStartingRotationButtons();
   }
   function renderRoster(){
     $('rosterRows').innerHTML=state.roster.map((p,i)=>`<div class="rosterRow" data-player="${escapeHtml(p.id)}"><label>${i+1}</label><input aria-label="Player ${i+1} name" type="text" maxlength="30" value="${escapeHtml(p.name)}" data-field="name" placeholder="Athlete ${i+1}"><input aria-label="Player ${i+1} jersey number" type="text" maxlength="6" value="${escapeHtml(p.jersey)}" data-field="jersey" placeholder="—"></div>`).join('');
@@ -921,6 +966,27 @@
     state.subs={};clearMsg();persist();renderAll();
   }
   $('starterCards').addEventListener('change',e=>{const sel=e.target.closest('select[data-slot]');if(sel)updateStarter(sel.dataset.slot,sel.value)});
+  function chooseStartingRotation(value){
+    const number=Math.min(6,Math.max(1,Math.trunc(Number(value)||1)));
+    state.startRotation=number;
+    state.rotation=number; // show this exact lineup in the planning court preview
+    persist();renderAll();clearMsg();
+  }
+  for(const id of ['startRotationButtons','gameStartRotationButtons']){
+    const panel=$(id);
+    panel.innerHTML=Array.from({length:6},(_,i)=>`<button type="button" data-start-rotation="${i+1}" aria-pressed="false" aria-label="Starting rotation ${i+1}">R${i+1}</button>`).join('');
+    panel.addEventListener('click',e=>{
+      const button=e.target.closest('button[data-start-rotation]');
+      if(button)chooseStartingRotation(button.dataset.startRotation);
+    });
+  }
+  function syncStartingRotationButtons(){
+    for(const id of ['startRotationButtons','gameStartRotationButtons']){
+      $(id).querySelectorAll('button[data-start-rotation]').forEach(b=>{
+        b.setAttribute('aria-pressed',String(Number(b.dataset.startRotation)===state.startRotation));
+      });
+    }
+  }
   $('backupRows').addEventListener('click',e=>{
     const add=e.target.closest('button[data-add-backup]');
     if(add){
@@ -946,7 +1012,7 @@
   $('clearStarters').addEventListener('click',()=>{
     if(Object.values(state.starters).every(id=>!id))return;
     if(!confirm('Clear all six starting spots and any substitutions? Your roster names will stay.'))return;
-    state.starters=Object.fromEntries(SLOTS.map(s=>[s.id,'']));state.subs={};state.rotation=1;persist();renderAll();msg('Starting six cleared. Choose any six players from your roster.');
+    state.starters=Object.fromEntries(SLOTS.map(s=>[s.id,'']));state.subs={};state.rotation=1;state.startRotation=1;persist();renderAll();msg('Starting six cleared. Choose any six players from your roster.');
   });
   $('rosterRows').addEventListener('input',e=>{
     const input=e.target.closest('input[data-field]');if(!input)return;
@@ -1132,7 +1198,7 @@
   function startSet(){
     const players=Object.values(state.starters).filter(Boolean);
     if(players.length!==6||new Set(players).size!==6){$('gameStartHint').textContent='Choose all six starting players in Plan lineup first.';return}
-    game.active=true;game.rotation=1;game.steps=0;game.liveSlots={...state.starters};game.liberoKey='';game.liberoSlot='';game.subCount=0;game.score={us:0,them:0};game.log=[{msg:'Set '+game.setNumber+' started with the selected starting six',at:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}];game.undo=[];
+    game.active=true;game.rotation=state.startRotation;game.steps=state.startRotation-1;game.liveSlots={...state.starters};game.liberoKey='';game.liberoSlot='';game.subCount=0;game.score={us:0,them:0};game.log=[{msg:'Set '+game.setNumber+' started in Rotation '+state.startRotation+' with the saved starting six',at:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}];game.undo=[];
     persistGame();changeMode('game');renderGame();clearGameMsg();
   }
   function gameAlternateIds(o,view){
@@ -1145,7 +1211,8 @@
     $('gameWelcome').hidden=active;$('gameActive').hidden=!active;
     $('gameWelcomeHeading').textContent='Ready for Set '+game.setNumber+'?';
     $('startGame').textContent='Start Set '+game.setNumber;
-    $('gameStartHint').textContent=Object.values(state.starters).filter(Boolean).length===6?'Your current six from Plan lineup will start this set.':'Choose six starters in Plan lineup before starting.';
+    syncStartingRotationButtons();
+    $('gameStartHint').textContent=Object.values(state.starters).filter(Boolean).length===6?'Your saved six will start in Rotation '+state.startRotation+'. Previous set substitutions and score will not carry over.':'Choose six starters in Plan lineup before starting.';
     if(!active){renderGameArchive();return}
     $('gameSet').textContent=game.setNumber;$('gameRot').textContent=game.rotation+' of 6';$('gameSubCount').textContent=game.subCount;
     $('liveSetLabel').textContent='Set '+game.setNumber;
@@ -1271,11 +1338,21 @@
     // Score changes are reversible as part of the regular undo history.
     doGameAction(`${key==='us'?'Our team':'Opponent'} score ${delta>0?'+1':'−1'}`,()=>{game.score[key]=Math.max(0,game.score[key]+delta);return null});
   });
+  function archiveLiveSet(){
+    game.archives.push({setNumber:game.setNumber,score:{...game.score},log:[...game.log]});
+    if(game.archives.length>20)game.archives.shift();
+  }
   $('finishSet').addEventListener('click',()=>{
-    if(!confirm('Finish Set '+game.setNumber+'? The game record will be saved below, and you can choose a new starting six for the next set.'))return;
-    game.archives.push({setNumber:game.setNumber,score:{...game.score},log:[...game.log]});if(game.archives.length>20)game.archives.shift();
-    const next=freshGame(game.setNumber+1,game.archives);game=next;
-    persistGame();changeMode('plan');renderGame();msg('Set completed. Change the starting six if needed, then open Game Day to start Set '+game.setNumber+'.');
+    if(!game.active)return;
+    if(!confirm('Finish Set '+game.setNumber+'? Keep your saved six, choose a starting rotation for the next set, and press Start Set.'))return;
+    archiveLiveSet();game=freshGame(game.setNumber+1,game.archives);
+    persistGame();changeMode('game');renderGame();
+  });
+  $('newSetKeepLineup').addEventListener('click',()=>{
+    if(!game.active)return;
+    if(!confirm('Finish Set '+game.setNumber+' and immediately begin Set '+(game.setNumber+1)+' with your saved starting six in Rotation '+state.startRotation+'? Score, live substitutions, libero replacements, and undo history will reset.'))return;
+    archiveLiveSet();game=freshGame(game.setNumber+1,game.archives);
+    startSet();gameMsg('Started Set '+game.setNumber+' in Rotation '+state.startRotation+'. Your starting six and formations were kept.');
   });
   $('gameDownload').addEventListener('click',saveGameFile);
   $('gameExport').addEventListener('click',saveGameFile);
@@ -1289,12 +1366,62 @@
       state=validState(json.planner);game=sanitizedGame(json.game);persist();persistGame();renderRoster();renderAll();changeMode('game');gameMsg('Match backup loaded successfully.');
     }catch(error){gameMsg('Could not load match: '+error.message,true)}finally{e.target.value=''}
   });
-  $('gameResetMatch').addEventListener('click',()=>{
-    if(!confirm('Reset the match, including all sets and live substitutions? Your saved roster, lineup template, and backups will remain. Download a match backup first if you want to keep this match history.'))return;
-    game=freshGame();persistGame();renderGame();gameMsg('Match reset. Select your starting lineup and start Set 1.');
-  });
+  function clearAllSubsAndStartNewGame(){
+    if(!confirm('Start a completely new game? This clears planned and live substitutions, libero entries for individual rotations, scores, set history, and undo history. Your roster, starting six, two libero assignments, backups, and saved diagrams/arrows will remain. Download a match backup first if you want to preserve the previous game.'))return;
+    // Planned substitutions belong to the old game; the starting-six template does not.
+    state.subs={};
+    state.liberoByRotation={};
+    state.rotation=state.startRotation;
+    game=freshGame();
+    persist();
+    persistGame();
+    renderAll();
+    changeMode('game');
+    $('gameStartHint').textContent='New game ready — all prior substitutions, scores, and match history are cleared. Your saved six are ready for Rotation '+state.startRotation+'.';
+  }
+  document.querySelectorAll('.newGameClearSubs').forEach(btn=>btn.addEventListener('click',clearAllSubsAndStartNewGame));
 
   renderRoster();renderAll();persist();changeMode(plannerMode);
+})();
+</script>
+
+<!-- Installable app shell with rotation buttons and a clean new-game reset. -->
+<dialog id="installHelpDialog" aria-labelledby="installHelpTitle" style="border:1px solid #c9dbe5;border-radius:16px;max-width:min(460px,calc(100% - 30px));width:100%;padding:22px;background:#fff;color:#1a2e3b;box-shadow:0 18px 52px #122c4444">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 id="installHelpTitle" style="margin:0;font-size:19px">Put this planner on your phone</h2><button type="button" class="btn small" id="closeInstallHelp" aria-label="Close install instructions">Close</button></div>
+  <div id="installHelpContent" style="font-size:14px;margin-top:12px;line-height:1.5"><p>To install, open this site from its secure web address on your phone.</p><p><strong>iPhone:</strong> In Safari, tap Share, choose Add to Home Screen, enable Open as Web App, then tap Add.</p><p><strong>Android:</strong> In Chrome, open the menu and choose Install app or Add to Home screen.</p><p style="font-size:12px;color:#617485">Save your lineup JSON backup before changing phones or installing a fresh copy. Your player information stays in this device's browser/app storage and is not automatically synced.</p></div>
+  <button id="nativeInstallButton" class="btn primary" type="button" hidden style="margin-top:12px;width:100%">Install Volleyball Planner</button>
+</dialog>
+<script>
+(() => {
+  let deferredInstall = null;
+  const helpButton = document.getElementById('installAppHelp');
+  const dialog = document.getElementById('installHelpDialog');
+  const installButton = document.getElementById('nativeInstallButton');
+  const closeButton = document.getElementById('closeInstallHelp');
+  const hint = document.getElementById('installHelpContent');
+  if (!dialog || !helpButton) return;
+  helpButton.addEventListener('click', () => {
+    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open','');
+  });
+  closeButton.addEventListener('click', () => dialog.close ? dialog.close() : dialog.removeAttribute('open'));
+  dialog.addEventListener('click', e => {if (e.target === dialog && dialog.close) dialog.close();});
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstall = event;
+    installButton.hidden = false;
+  });
+  installButton.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    const prompt = deferredInstall;
+    deferredInstall = null;
+    installButton.hidden = true;
+    try { await prompt.prompt(); await prompt.userChoice; } catch (_) {}
+  });
+  window.addEventListener('appinstalled', () => {installButton.hidden=true;if(dialog.open&&dialog.close)dialog.close();});
+  if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) helpButton.hidden = true;
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(() => {}));
+  }
 })();
 </script>
 </body>
