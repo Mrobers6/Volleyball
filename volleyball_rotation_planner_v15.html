@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142739">
+<title>Volleyball Rotation Planner</title>
+<style>
+:root{--navy:#142739;--navy2:#213950;--blue:#187db2;--blue-light:#e4f4fb;--ink:#162636;--muted:#5c6c7b;--line:#d7e1e8;--bg:#f3f7fa;--white:#fff;--green:#227f70;--court:#efc88e;--setter:#127b68;--outside:#246ca9;--middle:#8456a1;--radius:17px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.45}button,input,select{font:inherit}button,select{cursor:pointer}button{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #49abe0;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.4}input,select{min-width:0;max-width:100%}.shell{max-width:1250px;margin:0 auto;padding:20px 17px 48px}.top{background:linear-gradient(125deg,#132537 0%,#1c4158 100%);color:white;padding:24px 28px;border-radius:20px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:850;color:#a8dced;margin:0 0 4px}.top h1{font-size:clamp(23px,3.6vw,35px);letter-spacing:-.035em;line-height:1.1;margin:0}.top p{max-width:670px;margin:8px 0 0;color:#d8e8f3;font-size:14px}.auto{display:flex;align-items:center;gap:7px;font-size:12px;color:#bdebdc;background:#ffffff16;border:1px solid #ffffff28;padding:9px 12px;border-radius:100px;white-space:nowrap}.dot{width:8px;height:8px;background:#5be3ba;border-radius:50%}.intro{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 1px 14px;flex-wrap:wrap}.intro strong{font-weight:800}.intro small{color:var(--muted)}.gridMain{display:grid;grid-template-columns:minmax(310px,.93fr) minmax(340px,1.07fr);gap:17px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 11px #1a34540a;overflow:hidden}.panelHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:19px 20px 12px}.panelHead h2,.overviewHead h2{margin:0;font-size:20px;letter-spacing:-.025em}.panelHead p,.overviewHead p{margin:4px 0 0;color:var(--muted);font-size:13px}.step{font-weight:800;color:var(--blue);background:var(--blue-light);padding:5px 9px;border-radius:9px;font-size:12px}.pad{padding:0 20px 20px}.panelDivider{height:1px;background:var(--line);margin:17px -20px}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.btn{border-radius:10px;padding:10px 13px;min-height:43px;font-weight:750;font-size:13px;border:1px solid var(--line);background:white;color:var(--ink)}.btn:hover:not(:disabled){border-color:#99bdcf;background:#f3fbff}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.primary:hover:not(:disabled){background:#096699}.btn.ghost{background:#eef4f8}.btn.small{min-height:35px;padding:7px 10px}.btn.danger{color:#aa3449}.hint{font-size:12px;color:var(--muted)}.setupCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}.slotCard{background:var(--navy);color:white;border-radius:12px;padding:11px 10px 12px;min-width:0}.slotTop{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:8px}.roleChip{font-weight:850;font-size:12px;letter-spacing:.02em}.zoneChip{font-size:10px;color:#c2d3df}.slotCard select{width:100%;font-size:12.5px;padding:9px 6px;border-radius:8px;border:1px solid #abc1ce;background:white;color:#192d3b;text-overflow:ellipsis}.slotCard .slotHelp{color:#bacbd7;font-size:10px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.legend{display:flex;flex-wrap:wrap;gap:11px 16px;margin-top:12px;color:var(--muted);font-size:12px}.legend span{display:inline-flex;align-items:center;gap:6px}.splot{height:9px;width:9px;border-radius:50%;display:inline-block}.notes{background:#edf6fa;border:1px solid #d4e7f0;padding:12px 13px;border-radius:11px;font-size:12.5px;color:#315467;margin-top:15px}.rosterDetails{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:#f9fbfd;overflow:hidden}.rosterDetails summary{padding:13px;cursor:pointer;list-style:none;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}.rosterDetails summary::-webkit-details-marker{display:none}.rosterDetails summary:after{content:'▾';color:var(--blue)}.rosterDetails[open] summary{border-bottom:1px solid var(--line)}.rosterDetails[open] summary:after{content:'▴'}.rosterEditor{padding:10px 12px 13px}.rosterRow{display:grid;grid-template-columns:28px minmax(0,1fr) 65px;gap:8px;align-items:center;margin-bottom:8px}.rosterRow label{font-size:12px;color:var(--muted)}.rosterRow input{width:100%;border:1px solid #bdccd6;border-radius:8px;padding:9px 8px;background:white;font-size:14px}.rosterHeader{display:grid;grid-template-columns:28px minmax(0,1fr) 65px;gap:8px;margin:0 0 7px;color:var(--muted);font-size:11px;font-weight:800}.benchStrip{margin-top:10px;font-size:12px;color:var(--muted)}.benchNames{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.benchTag{font-size:11px;background:#edf2f6;border:1px solid #d7e2ea;border-radius:9px;padding:4px 7px;color:#28445b}.rotationRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:0 18px 10px}.rotateNav{display:flex;gap:5px;flex-wrap:wrap}.rbtn{border:1px solid #bdced8;border-radius:100px;background:#f2f6f9;color:#315065;width:40px;height:40px;font-size:13px;font-weight:850}.rbtn.active{background:var(--blue);border-color:var(--blue);color:#fff}.direction{display:flex;gap:7px}.direction .btn{min-height:40px}.courtArea{padding:0 18px 13px}.courtFrame{background:#fbfdff;border:1px solid var(--line);border-radius:13px;padding:11px;position:relative}.courtFrame svg{display:block;width:100%;max-width:490px;margin:0 auto;height:auto}.badgeLine{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:9px 0 4px}.setterFlag{background:#e0f6ec;color:#156a55;font-size:12px;font-weight:850;border-radius:8px;padding:8px 10px}.sideFlag{font-size:11px;color:var(--muted)}.subPanel{margin:6px 18px 18px;padding:14px;background:#f5f9fb;border:1px solid var(--line);border-radius:13px}.subPanel h3{margin:0 0 5px;font-size:16px}.subPanel p{font-size:12px;color:var(--muted);margin:0 0 12px}.subFields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:700}.field select{min-height:43px;background:white;border:1px solid #bccdda;border-radius:8px;padding:8px;color:var(--ink);font-size:13px}.subList{margin-top:12px;display:flex;flex-direction:column;gap:7px}.subRecord{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;background:white;border:1px solid var(--line);padding:8px 9px;border-radius:8px}.subRecord button{border:0;background:#f9e8eb;color:#a92740;border-radius:7px;padding:6px 9px;min-height:34px;font-size:12px;font-weight:800}.overview{margin-top:20px}.overviewHead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:13px}.sixGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.miniCard{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;min-width:0;text-align:left;transition:background .15s,border-color .15s;cursor:pointer}.miniCard:hover{background:#f5fbff}.miniCard.selected{border-color:var(--blue);box-shadow:0 0 0 2px #187db21c}.miniTop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}.miniTop strong{font-size:14px}.miniTop span{font-size:10px;color:var(--muted)}.miniCourt{border:2px solid #c09d69;background:#f2d7aa;border-radius:6px;overflow:hidden;padding:11px 7px 7px;position:relative}.miniNet{position:absolute;left:0;right:0;top:0;height:5px;background:#31495a}.mini10{position:absolute;left:0;right:0;top:49%;border-top:2px dashed #fff;opacity:.85;pointer-events:none}.miniPlayers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:19px;column-gap:2px;position:relative}.miniSpot{text-align:center;min-width:0}.miniRole{display:inline-flex;justify-content:center;align-items:center;width:30px;height:30px;border:2px solid white;box-shadow:0 0 0 1px #26384d24;border-radius:50%;background:var(--outside);color:white;font-size:10px;font-weight:850}.miniRole.setter{background:var(--setter)}.miniRole.middle{background:var(--middle)}.miniName{font-size:10px;color:#263442;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}.miniFoot{font-size:11px;color:#607383;margin-top:8px;display:flex;gap:6px;justify-content:space-between}.miniFoot strong{color:#186b55}.tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}.tools .btn{min-height:42px}.toast{margin:12px 0 0;border-radius:9px;padding:10px 12px;font-size:13px;display:none}.toast.show{display:block}.toast.good{background:#e5f7ed;color:#23664a}.toast.bad{background:#fff0ee;color:#a83d35}.footer{text-align:center;font-size:12px;color:#728290;margin-top:18px}.noWrap{white-space:nowrap}
+@media(max-width:900px){.gridMain{grid-template-columns:1fr}.sixGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{max-width:760px}}
+@media(max-width:620px){.shell{padding:9px 9px 36px}.top{padding:18px 16px;border-radius:15px}.top p{font-size:12px}.intro{margin:15px 4px 12px}.panelHead{padding:16px 14px 10px}.pad{padding:0 14px 15px}.slotCard{padding:9px 6px;border-radius:9px}.slotCard select{padding:8px 5px;font-size:12px}.roleChip{font-size:11px}.zoneChip{font-size:9px}.setupCards{gap:5px}.slotCard .slotHelp{font-size:9px}.rotationRow{padding:0 10px 10px}.courtArea{padding:0 10px 10px}.subPanel{margin:5px 10px 12px;padding:12px}.sixGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.miniCard{padding:8px;border-radius:10px}.miniCourt{padding:9px 4px 5px}.miniPlayers{row-gap:10px}.miniRole{width:27px;height:27px;font-size:9px}.miniName{font-size:9.5px}.overviewHead{margin:0 4px 10px}.overviewHead h2{font-size:20px}.tools{padding:10px}.tools button{flex-grow:1}}
+@media(max-width:350px){.slotCard select{font-size:11px}.subFields{grid-template-columns:1fr}.sixGrid{grid-template-columns:1fr}.miniPlayers{row-gap:18px}.miniName{font-size:11px}}
+@media print{body{background:white}.shell{max-width:none;padding:0}.top{background:white;color:black;border-bottom:2px solid black;border-radius:0}.top p,.auto,.intro,.gridMain,.tools,.footer,.overviewHead p{display:none!important}.overview{margin-top:10px}.sixGrid{grid-template-columns:repeat(3,1fr);gap:9px}.miniCard{page-break-inside:avoid;break-inside:avoid;border:1px solid #777;box-shadow:none}.miniCard.selected{box-shadow:none}.miniCourt{-webkit-print-color-adjust:exact;print-color-adjust:exact}.overviewHead h2{margin:0 0 8px}}
+/* Two libero assignments, per-rotation replacements, and substitution recap */
+.liberoSetup{margin-top:16px;padding:13px;background:#fff4f7;border:1px solid #e6bfd0;border-radius:12px}.liberoHead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}.liberoHead strong{font-size:14px}.liberoSetupFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.liberoField{min-width:0;display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:12px;color:#753149}.liberoField select,.liberoRotation select{width:100%;min-height:43px;background:white;border:1px solid #d5a9b9;border-radius:9px;padding:8px;color:var(--ink);font-size:13px}.liberoRotation{margin:0 18px 11px;padding:12px 13px;display:grid;gap:7px;background:#fff6f9;border:1px solid #edd0d8;border-radius:12px}.liberoRotation label{font-size:13px}.miniRole.libero{background:#bd4872}.miniRoleText{font-size:9px;font-weight:800;margin-top:3px;color:#41556a}.history{margin-top:17px;padding:18px}.historyList{display:grid;gap:9px}.historyRow{display:grid;grid-template-columns:102px minmax(0,1fr);align-items:start;gap:10px;padding:11px;background:#f5f9fb;border:1px solid var(--line);border-radius:10px}.historyRot{font-weight:850;color:#235875;font-size:13px}.historyEvents{display:flex;gap:6px;flex-wrap:wrap}.historyEvent{background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:12px}.historyEvent.libero{border-color:#e4b4c7;background:#fff4f8}.historyEmpty{color:var(--muted);font-size:12px}.miniRole{font-size:10px;letter-spacing:-.02em}.miniCard .miniName{font-weight:800}.miniCard .miniCourt{padding-bottom:10px}
+@media(max-width:440px){.liberoSetupFields{grid-template-columns:1fr}.historyRow{grid-template-columns:1fr;gap:6px}.history{padding:13px}}
+@media print{.history{break-before:page;border:0;padding:3px}.historyRow{break-inside:avoid}.liberoRotation{display:none}.historyList{grid-template-columns:repeat(2,minmax(0,1fr))}.historyRow{display:block}.historyEvents{margin-top:7px}}
+/* Coach-selected backup pairs, rendered under every rotation position. */
+.backupDetails{margin-top:13px}.backupRows{display:grid;gap:9px}.backupRow{padding:10px;border:1px solid #dae3e9;border-radius:10px;background:#fff}.backupRowHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.backupRowHead strong{font-size:12px;color:#1c3a4f}.backupRowHead span{font-size:11px;color:#617282}.backupAdd{display:flex;gap:6px}.backupAdd select{min-width:0;flex:1;min-height:39px;padding:6px;border:1px solid #b8cdd9;border-radius:8px;background:white;color:#1c3448;font-size:13px}.backupAdd .btn{min-width:57px;min-height:39px}.backupChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.backupChip{display:inline-flex;align-items:center;gap:5px;padding:3px 5px 3px 8px;border:1px solid #bcd6e5;border-radius:8px;background:#eef7fc;color:#1a5b80;font-weight:750;font-size:12px;min-width:0}.backupChip button{border:0;border-radius:5px;background:#d9ecf6;color:#1c5677;min-width:26px;min-height:28px;font-weight:900}.backupNone{font-size:11px;color:#7a8997}
+.miniPlayers{row-gap:14px;column-gap:5px}.miniSpot{min-height:119px;display:flex;flex-direction:column;align-items:center}.miniCourt{padding:12px 6px 9px}.miniName{font-size:11px}.miniAlternates{margin-top:5px;width:100%;min-height:41px;display:flex;flex-direction:column;align-items:center;gap:3px}.miniAlternateCaption{font-size:9px;color:#74532f;text-transform:uppercase;font-weight:850;letter-spacing:.02em}.miniAlternate{display:block;max-width:100%;padding:2px 5px;background:#fff8e7;border:1px solid #d5b985;border-radius:6px;color:#6a4326;font-size:10px;line-height:1.2;font-weight:750;overflow-wrap:anywhere}.miniNoAlternate{font-size:10px;color:#936d41;opacity:.8}.miniRoleText{font-size:10px}
+@media(max-width:900px){.sixGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.sixGrid{grid-template-columns:1fr}.miniCard{padding:11px}.miniCourt{padding:12px 8px 10px}.miniPlayers{gap:17px 9px}.miniSpot{min-height:122px}.miniName{font-size:11px}.miniRole{width:32px;height:32px;font-size:10px}.miniAlternates{min-height:38px}.backupRowHead{flex-wrap:wrap}}
+@media print{.sixGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.miniSpot{min-height:112px}.miniAlternate{font-size:9px}.miniCourt{padding-left:5px;padding-right:5px}}
+
+/* Position circles with an immediately visible player-number/name list. */
+.miniRole{width:37px;height:37px;font-size:10px;flex-shrink:0}
+.miniSpot{min-height:104px}
+.miniNames{width:100%;display:flex;align-items:stretch;flex-direction:column;gap:4px;margin-top:6px;min-width:0}
+.miniCurrent,.miniAlternate{display:block;width:100%;line-height:1.27;font-size:10.5px;overflow-wrap:anywhere;white-space:normal;padding:3px 2px;text-align:center}
+.miniCurrent{font-weight:850;color:#1d3343}
+.miniAlternate{font-weight:700;background:#fff8e7;border:1px solid #d5b985;border-radius:6px;color:#694626}
+@media(max-width:620px){.miniRole{width:37px;height:37px;font-size:10px}.miniSpot{min-height:103px}.miniNames{margin-top:4px}.miniCurrent,.miniAlternate{font-size:11px}}
+@media print{.miniCurrent,.miniAlternate{font-size:9px}.miniRole{width:32px;height:32px}}
+
+/* Game day: preserve the established planner visual system. */
+[hidden]{display:none!important}
+.modePicker{margin:17px 0 13px;display:flex;gap:8px;flex-wrap:wrap}
+.modePicker .btn{flex:1;min-width:132px;font-size:15px;min-height:47px}
+.modePicker .btn.chosen{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gameHeader{padding:16px 19px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gameHeader h2{font-size:20px;margin:0}.gameHeader p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.gameActionBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gameBanner{border:1px solid #cce0e9;border-radius:12px;background:#e7f4f8;padding:12px 15px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.gameBanner strong{font-size:15px}.gameBanner p{margin:2px 0 0;font-size:12px;color:#35586c}
+.gameTop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:start}
+.gamePaper{padding:16px}
+.gameSummary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gamePill{background:#eef5f8;border:1px solid #d4e2e9;border-radius:10px;padding:9px 12px;min-width:94px}
+.gamePill small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#607789;font-weight:800}
+.gamePill b{display:block;font-size:17px;color:#183a4b}
+.gameCourtFrame svg{display:block;max-width:440px;width:100%;height:auto;margin:0 auto}
+.gameRotBtn{min-height:54px;font-size:17px;padding:10px 18px;flex:1}
+.gameMainControls{display:flex;gap:9px;margin:12px 0;flex-wrap:wrap}
+.gameMainControls .btn{flex:1}
+.gameFields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gameField{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:750;color:#415969;min-width:0}
+.gameField select{background:#fff;border:1px solid #bacbd5;border-radius:9px;min-height:44px;padding:8px 9px;font-size:14px;color:var(--ink);width:100%}
+.gameBox{border:1px solid #dae4ea;border-radius:12px;padding:13px;background:#f9fcfe;margin-bottom:11px}
+.gameBox h3{font-size:15px;margin:0 0 7px}.gameBox p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.gameBackup{font-size:12px;color:#27617f;margin:8px 0;line-height:1.5}
+.gameLog{display:flex;flex-direction:column;gap:6px}
+.gameEvent{background:#fff;border:1px solid #dce4ea;border-radius:9px;padding:8px 10px;font-size:12px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.gameEvent time{color:#778a99;font-size:10px;white-space:nowrap}
+.gameHelp{color:var(--muted);font-size:12px;margin-top:9px}
+.gameBench{display:flex;gap:5px;flex-wrap:wrap}
+.gameBench .benchTag{font-size:12px}
+.gameScore{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.gameScoreTeam{display:flex;align-items:center;gap:9px}
+.gameScoreTeam b{font-size:25px;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.gameScoreTeam span{font-size:11px;min-width:63px;font-weight:850;color:#566d7e}
+.gameScoreTeam .btn{min-width:43px;padding:8px 10px}
+.gameSixGrid{margin-top:12px}
+.gameSixGrid .miniCard{cursor:default}
+.gameCurrent{border-color:#1383ba!important;box-shadow:0 0 0 2px #1383ba26}
+.gameCurrentTag{font-weight:850;color:#1478ad!important}
+.gameInlineActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gameIntro{padding:15px 18px;border:1px solid var(--line);background:#fff;border-radius:14px;margin-bottom:14px}
+.gameIntro p{margin:6px 0 12px;color:var(--muted);font-size:13px}
+.gameReview{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:12px;background:#fff}
+.gameReview h3{margin:0 0 6px;font-size:15px}
+.gameReview details{border-top:1px solid #e3ebf0;padding:8px 0}
+.gameReview summary{font-weight:750;color:#30516a;cursor:pointer}
+.gameSelected{color:#1b6e98;font-weight:850}
+@media(max-width:900px){.gameTop{grid-template-columns:1fr}.gamePaper{padding:12px}.gameHeader{padding:13px}}
+@media(max-width:500px){.gameFields{grid-template-columns:1fr}.gameSummary{gap:5px}.gamePill{flex:1;min-width:80px}.gamePill b{font-size:15px}.gameHeader .btn{flex:1}.gamePaper{padding:10px}.gameTop{gap:10px}.gameScoreTeam{width:100%;justify-content:space-between}.gameScoreTeam span{min-width:90px}.gameMainControls{gap:5px}.gameMainControls .btn{padding:9px 5px;font-size:12px}.gameSixGrid{grid-template-columns:1fr}}
+@media print{.modePicker,#gameMode,.gameBanner{display:none!important}}
+
+
+
+/* Rotational diagram: edit only what is pictured, never the actual six-player lineup. */
+.rotationDiagramEditor{margin:14px 14px 0;border:1px solid #c7dfe9;background:#fbfdff}
+.rotationDiagramEditor select{background:white;border:1px solid #bdd0dc;border-radius:8px;padding:8px;min-height:44px;font-size:15px;max-width:100%;color:#223d50}
+.rotationDiagramEditor .rotationSelectors{display:flex;gap:10px;flex-wrap:wrap}
+.rotationDiagramEditor .rotationSelectors label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:750;color:#496578}
+.rotationDiagramEditor .rotationToggle{display:flex;gap:9px;align-items:center;min-height:44px;font-size:13px;color:#3b5264}
+.rotationDiagramEditor .rotationToggle input{width:19px;height:19px;accent-color:#1478a6;flex-shrink:0}
+.rotationDiagramEditor .rotationEditorActions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.miniSpot[data-mini-slot]{cursor:pointer;border-radius:7px}
+.miniCard .miniSpot[data-mini-slot]:hover{outline:2px solid #1e86b266;outline-offset:1px}
+.miniSpot.diagramHidden{background:#fffefa66;outline:1px dashed #afbdc7;opacity:.8}
+.miniSpot .hiddenHint{display:block;color:#5f7483;font-size:11px;font-weight:800;padding-top:8px}
+@media(max-width:620px){.rotationDiagramEditor{margin:10px 9px 0}}
+/* Serve and serve-receive formation editing, with each entire player group draggable. */
+.formationTabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}
+.formationTab{border:1px solid #bcd3df;background:#f4f8fb;color:#27455d;border-radius:11px;min-height:44px;padding:9px 15px;font-size:13px;font-weight:800}
+.formationTab.active{background:#187db2;color:white;border-color:#187db2}
+.formationHelp{font-size:12px;line-height:1.5;color:#3b5669;background:#edf6fa;border:1px solid #d2e8f1;padding:10px 12px;border-radius:10px;margin-bottom:12px}
+.formationEditor{padding:0 0 4px}
+.formationMiniGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.formationCard{min-width:0;border:1px solid #d4e0e9;border-radius:14px;background:white;padding:11px;box-shadow:0 2px 6px #15354b09}
+.formationCardTop{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:8px}
+.formationCardTop strong{font-size:13px}
+.formationCardTop span{font-size:10px;color:#648094}
+.formationCourt{height:448px;position:relative;overflow:visible;background:#f8fafc;border:1px solid #cdd9de;border-radius:8px;touch-action:pan-y}
+.formationWood{position:absolute;top:7%;bottom:21%;left:3%;right:3%;background:#f0d3a5;border:2px solid #b3905e;border-radius:4px;pointer-events:none}
+.formationNet{position:absolute;left:3%;right:3%;top:7%;border-top:5px solid #2b485c;pointer-events:none}
+.formationTen{position:absolute;left:3%;right:3%;top:31%;border-top:2px dashed #fff;pointer-events:none}
+.formationEnd{position:absolute;left:3%;right:3%;top:79%;border-top:2px solid #fff;pointer-events:none}
+.formationServerBand{position:absolute;left:3%;right:3%;top:79%;bottom:0;background:#e8f1f4;border:1px dashed #d2e4e7;pointer-events:none}
+.formationNetLabel{position:absolute;top:0;left:0;right:0;text-align:center;font-size:9px;font-weight:900;letter-spacing:.08em;color:#3b5365;pointer-events:none}
+.formationGroup{position:absolute;transform:translate(-50%,-18px);width:31%;min-width:0;text-align:center;display:flex;align-items:center;flex-direction:column;gap:3px;border-radius:10px;padding:3px 2px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;z-index:2}
+.formationGroup:active{cursor:grabbing}
+.formationGroup.selected{background:#ffffffbd;outline:2px solid #187db2;outline-offset:1px;z-index:3}
+.formationGroup:focus-visible{outline:3px solid #076bab;background:#ffffffb8}
+.formationCircle{display:flex;align-items:center;justify-content:center;border-radius:50%;width:34px;height:34px;flex:none;background:#246ca9;color:white;border:2px solid white;box-shadow:0 0 0 1px #18273730;font-size:10px;font-weight:900}
+.formationCircle.setter{background:#127b68}.formationCircle.middle{background:#8456a1}.formationCircle.libero{background:#bd4872}
+.formationFirst{display:block;font-size:10.5px;line-height:1.17;font-weight:850;color:#183c51;overflow-wrap:anywhere;max-width:100%;background:#fff9ebc7;border-radius:5px;padding:2px}
+.formationAlt{max-width:100%;width:100%;display:block;font-size:10px;line-height:1.17;font-weight:750;color:#674a2c;background:#fff8e7;border:1px solid #dfc49a;border-radius:6px;padding:2px 1px;overflow-wrap:anywhere}
+.formationExtra{font-size:10px;color:#614724;font-weight:850}
+.formationSelected{border:1px solid #c9dce6;background:#fff;border-radius:12px;padding:15px;margin:0 0 13px;display:grid;gap:10px}
+.formationSelected h3{margin:0;font-size:15px}.formationSelected p{margin:0;font-size:12px;color:#526c7d}
+.formationEditCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}
+.formationChips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.formationChip{display:flex;align-items:center;gap:5px;background:#f5f9fd;border:1px solid #d1e0e8;border-radius:8px;padding:3px 4px 3px 8px;font-size:12px;min-height:37px}
+.formationChip button{border:0;background:#fde8e8;color:#8f2830;border-radius:6px;font-size:16px;min-width:32px;min-height:32px;font-weight:900}
+.formationAddRow{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.formationAddRow select{min-width:150px;flex:1;min-height:43px;padding:8px;border:1px solid #b7cdd9;background:white;border-radius:8px;color:#243f51}
+.formationArrows{display:flex;gap:5px;flex-wrap:wrap}
+.formationArrows button{min-width:42px;min-height:42px;border:1px solid #bed4e2;background:#eff7fb;color:#214761;border-radius:9px;font-weight:850;font-size:15px}
+.formationActionBar{display:flex;gap:7px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px}
+.formationLiveHint{font-size:12px;color:#587184;margin:0 0 13px}
+@media(max-width:1000px){.formationMiniGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.formationMiniGrid{grid-template-columns:1fr}.formationEditCols{grid-template-columns:1fr}.formationCard{padding:10px}.formationCourt{height:465px}.formationGroup{width:29%}}
+@media print{.formationSelected,.formationActionBar,.formationTabs,.formationHelp{display:none!important}.formationMiniGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.formationCourt{height:390px}.formationGroup{width:32%}.formationCard{break-inside:avoid}}
+/* Movement arrows are tied to court slots, to the selected rotation, and to Serve or Receive. */
+.formationArrowLayer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.formationArrowLayer line{vector-effect:non-scaling-stroke;stroke-linecap:round}
+.formationCourt.arrowTargetMode{outline:3px solid #187db2;outline-offset:2px;cursor:crosshair;touch-action:manipulation}
+.formationCourt.arrowTargetMode:after{content:'TAP DESTINATION';position:absolute;right:7px;bottom:8px;padding:5px 8px;border-radius:7px;background:#153e58;color:white;font-size:10px;font-weight:850;pointer-events:none;z-index:4}
+.formationArrowTools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 0}
+.formationArrowTools .btn{min-height:42px}
+.formationCoordsInput{display:flex;align-items:flex-end;gap:7px;flex-wrap:wrap;margin-top:10px}
+.formationCoordsInput label{display:flex;flex-direction:column;gap:4px;color:#496578;font-size:11px;font-weight:750}
+.formationCoordsInput input{width:76px;min-height:42px;padding:7px;border:1px solid #b7cdd9;border-radius:8px;font-size:15px;background:#fff;color:#243f51}
+.formationStatus{font-size:12px;color:#165b82;font-weight:750;min-height:18px}
+.formationArrowLegend{display:inline-flex;gap:7px;align-items:center;font-size:12px;color:#3e6175}
+.formationArrowLegend i{display:inline-block;width:22px;border-top:3px solid #176591;position:relative}
+.formationArrowLegend i:after{content:'';position:absolute;right:-1px;top:-5px;border-left:7px solid #176591;border-top:4px solid transparent;border-bottom:4px solid transparent}
+@media(max-width:640px){.formationArrowTools{gap:5px}.formationArrowTools .btn{flex:1}}
+@media print{.formationCourt.arrowTargetMode{outline:0}.formationCourt.arrowTargetMode:after{display:none}}
+
+/* Original full-size formation cards: 1 rotation per landscape page.
+   Each row shows Rotationally, Serve, and Serve Receive side-by-side.
+   Names remain directly below their position bubbles. */
+#printSheets { display: none; }
+@page { size: letter landscape; margin: .35in; }
+@media print {
+  html, body { background: white!important; margin:0!important; padding:0!important; overflow:visible!important; }
+  #planner { display:block!important; width:auto!important; max-width:none!important; padding:0!important; margin:0!important; }
+  #planner > :not(#printSheets) { display:none!important; }
+  #printSheets { display:block!important; position:static!important; color:#142739; font-family:Arial,sans-serif!important; }
+  .printRotationPage { display:block!important; width:100%!important; min-height:7.65in!important; box-sizing:border-box!important; margin:0!important; padding:0!important; overflow:visible!important; break-after:page!important; page-break-after:always!important; break-inside:avoid!important; page-break-inside:avoid!important; }
+  .printRotationPage:last-child { break-after:auto!important; page-break-after:auto!important; }
+  .printPageTitle { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 .18in; padding:0 0 .1in; border-bottom:2px solid #213950; }
+  .printPageTitle h2 { margin:0; font-size:23px; line-height:1.2; letter-spacing:-.015em; color:#142739; }
+  .printPageTitle span { color:#47667a; font-size:11px; font-weight:700; }
+  .printViewRow { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:.12in!important; align-items:start!important; }
+  .printView { min-width:0!important; break-inside:avoid!important; page-break-inside:avoid!important; }
+  .printView > h3 { margin:0 0 7px!important; padding:8px 2px!important; font-size:14px!important; line-height:1.15!important; color:#183a51!important; text-align:center!important; border-radius:5px!important; background:#e8f3f8!important; }
+  .printView .formationCard { border:0!important; box-shadow:none!important; background:#fff!important; padding:0!important; margin:0!important; border-radius:0!important; }
+  .printView .formationCardTop { display:none!important; }
+  .printView .formationCourt { display:block!important; height:4.7in!important; border:1px solid #acc1cd!important; overflow:visible!important; position:relative!important; background:#f8fafc!important; border-radius:5px!important; touch-action:auto!important; }
+  .printView .formationWood { background:#f0d3a5!important; border:2px solid #b3905e!important; }
+  .printView .formationNet { border-top-width:5px!important; }
+  .printView .formationServerBand { background:#e8f1f4!important; }
+  .printView .formationGroup, .printView .formationGroup.printNearEnd { width:30%!important; gap:2px!important; padding:2px 1px!important; transform:translate(-50%,-18px)!important; flex-direction:column!important; cursor:default!important; outline:none!important; user-select:text!important; touch-action:auto!important; background:transparent!important; }
+  .printView .formationCircle { width:31px!important; height:31px!important; font-size:10px!important; border:2px solid white!important; }
+  .printView .formationFirst { font-size:10.3px!important; line-height:1.2!important; padding:2px 2px!important; overflow-wrap:break-word!important; word-break:normal!important; max-height:none!important; overflow:visible!important; }
+  .printView .formationAlt { font-size:9.7px!important; line-height:1.18!important; padding:2px 2px!important; overflow-wrap:break-word!important; word-break:normal!important; max-height:none!important; overflow:visible!important; }
+  .printView .formationExtra { font-size:9px!important; }
+  .printView .formationArrowLayer { overflow:visible!important; }
+  .printRotationPage, .printView > h3, .printView .formationCourt, .printView .formationCircle, .printView .formationWood, .printView .formationFirst, .printView .formationAlt, .printView .formationServerBand { -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
+}
+
+</style>
+</head>
+<body>
+<div class="shell" id="planner">
+  <header class="top">
+    <div><div class="eyebrow">Team lineup workspace</div><h1>Volleyball Rotation Planner</h1><p>Build your 4–2 lineup, set custom Serve and Serve Receive positions, and manage game-day substitutions.</p></div>
+    <div class="auto"><span class="dot"></span><span id="saveLabel">Saved in this browser</span></div>
+  </header>
+  <div class="intro"><div><strong>A 4–2 uses two setters opposite each other.</strong> Players rotate through their legal court spots—not defensive base.</div><small>Zone rotation: 1 → 6 → 5 → 4 → 3 → 2 → 1</small></div>
+
+  <nav class="modePicker no-print" aria-label="Planner mode"><button class="btn chosen" type="button" id="modePlan" aria-pressed="true">Plan lineup</button><button class="btn" type="button" id="modeGame" aria-pressed="false">Game Day · Live court</button></nav>
+  <main id="planMain" class="gridMain">
+    <section class="panel" aria-label="Choose players and starting six">
+      <div class="panelHead"><div><h2>Starting six</h2><p>Choose any six players. Setters start in 4 and 1; outsides start in 2 and 5.</p></div><span class="step">STEP 1</span></div>
+      <div class="pad">
+        <div id="starterCards" class="setupCards" aria-label="Starting court positions"></div><div class="controls" style="margin-top:11px;justify-content:space-between"><span id="starterStatus" class="hint" role="status" aria-live="polite">Choose any six athletes</span><button type="button" class="btn small ghost" id="clearStarters">Clear starting six</button></div>
+        <div class="legend"><span><i class="splot" style="background:var(--setter)"></i> S = setter</span><span><i class="splot" style="background:var(--outside)"></i> OH = outside</span><span><i class="splot" style="background:var(--middle)"></i> MB = middle</span><span><i class="splot" style="background:#d55e85"></i> L = libero</span></div>
+        <div class="notes"><strong>Front row:</strong> Zones 4, 3, 2 (at the net). <strong>Back row:</strong> Zones 5, 6, 1. Setters start opposite in Zones 4 and 1. Outsides start in Zones 2 and 5. Every rotation follows the numbered court positions, not defensive base.</div>
+        <details id="rosterDetails" class="rosterDetails"><summary>Enter / change player names &amp; jersey numbers</summary><div class="rosterEditor"><div class="rosterHeader"><span>#</span><span>Player name</span><span>Jersey</span></div><div id="rosterRows"></div><div class="controls"><button type="button" class="btn small ghost" id="addPlayer">+ Add player</button><button type="button" class="btn small" id="removePlayer">Remove last player</button></div><div class="hint" style="margin-top:9px">Names automatically update on the court and in every rotation. Select any six roster members in the dropdowns above. Selecting a girl already in another spot swaps their places. Changing these starters during a live set only affects the next set, not the live court.</div></div></details>
+        <div class="liberoSetup" aria-label="Choose two liberos">
+          <div class="liberoHead"><strong>Assign your two liberos</strong><span class="hint">Optional</span></div>
+          <div id="liberoSetupFields" class="liberoSetupFields"></div>
+          <p class="hint" style="margin:9px 0 0">Choose two girls from the bench. Then pick which libero replaces the back-row middle for each rotation. Libero replacements are tracked separately from regular substitutions.</p>
+        </div>
+        <details id="backupDetails" class="rosterDetails backupDetails">
+          <summary>Choose backups for each court spot</summary>
+          <div class="rosterEditor">
+            <p class="hint" style="margin:0 0 10px">Choose the players who can replace each starter. For example, choose <strong>Marlowe</strong> as a backup for <strong>Maylee</strong>. Their names will appear together in the six-rotation court pictures. Players used in planned substitutions are also shown automatically.</p>
+            <div id="backupRows" class="backupRows"></div>
+          </div>
+        </details>
+        <div class="panelDivider"></div>
+        <strong style="font-size:14px">Current bench</strong><div id="benchStrip" class="benchStrip"></div>
+      </div>
+    </section>
+    <section class="panel" aria-label="Current court and substitutions">
+      <div class="panelHead"><div><h2 id="mainRotationTitle">Rotation 1</h2><p>Tap a rotation or select Next Rotation.</p></div><span class="step">STEP 2</span></div>
+      <nav class="rotationRow" aria-label="Choose rotation"><div id="rotationButtons" class="rotateNav"></div><div class="direction"><button type="button" class="btn" id="previous">← Prev</button><button type="button" class="btn primary" id="next">Next →</button></div></nav>
+      <div class="liberoRotation"><label for="liberoCurrent"><strong>Libero on court in this rotation</strong></label><select id="liberoCurrent" aria-label="Libero replacing the back row middle"><option value="">No libero — middle stays in</option></select><span id="liberoStatus" class="hint"></span></div>
+      <div class="courtArea"><div class="courtFrame"><svg id="mainCourt" viewBox="0 0 400 442" role="img" aria-label="Volleyball court with current lineup and zones">
+        <rect x="38" y="52" width="324" height="324" rx="2" fill="#efc88e" stroke="#b68951" stroke-width="3"/>
+        <path d="M38 52 H362" stroke="#243b52" stroke-width="7" stroke-dasharray="8 3"/>
+        <text x="200" y="29" text-anchor="middle" fill="#405465" font-size="14" font-weight="800">NET</text>
+        <path d="M38 160 H362" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>
+        <text x="200" y="407" text-anchor="middle" fill="#607381" font-size="13">END LINE</text>
+        <g id="courtPlayers"></g></svg></div><div class="badgeLine"><span id="frontSetter" class="setterFlag">Front-row setter: —</span><span id="courtSummary" class="sideFlag">3 front · 3 back</span></div></div>
+      <section class="subPanel" aria-labelledby="subHeading"><h3 id="subHeading">Make a substitution</h3><p>Choose the player coming off, then a non-libero bench player entering. This regular substitution carries into later rotations.</p><div class="subFields"><label class="field">Player coming off<select id="subOut"></select></label><label class="field">Player coming in<select id="subIn"></select></label></div><button type="button" class="btn primary" id="makeSub">Make substitution</button><div id="subList" class="subList"></div><div id="toast" role="status" aria-live="polite" class="toast"></div></section>
+    </section>
+  </main>
+  <section id="planOverview" class="overview" aria-label="All six rotations"><div class="overviewHead"><div><h2>All six rotations</h2><p>Switch between rotational spots, serve positions, and serve receive. Tap a Rotationally player to edit its listed names or hide it from that diagram. Drag groups in Serve and Receive.</p></div><span class="step">STEP 3 · LINEUP &amp; FORMATIONS</span></div>
+  <nav class="formationTabs no-print" aria-label="Formation type" id="planFormationTabs"><button type="button" class="formationTab active" data-formation-view="rotation" aria-pressed="true">Rotationally</button><button type="button" class="formationTab" data-formation-view="serve" aria-pressed="false">Serve</button><button type="button" class="formationTab" data-formation-view="receive" aria-pressed="false">Serve Receive</button></nav>
+  <div id="sixGrid" class="sixGrid"></div>
+  <div id="rotationEditor" class="formationSelected rotationDiagramEditor" aria-live="polite"></div>
+  <div id="formationEditor" class="formationEditor" hidden>
+    <div class="formationHelp"><b>Coach editor:</b> Drag a player circle and the names underneath move together. Tap any group to edit its extra names for <b>just this rotation and this view</b>. Use <b>Draw arrow</b> to show where that group moves on contact, then tap its destination on the court. This edits the picture, not the official lineup or game substitutions.</div>
+    <div id="formationSelected" class="formationSelected" aria-live="polite"></div>
+    <div id="formationCards" class="formationMiniGrid" aria-label="Six draggable formation diagrams"></div>
+    <div class="formationActionBar"><span class="formationArrowLegend"><i></i> Arrow = move on contact</span><button type="button" id="formationReset" class="btn small ghost">Reset current view's positions</button></div>
+  </div>
+</section>
+  <section id="printSheets" aria-label="Printable rotations, three courts side by side"></section>
+  <section id="planHistory" class="history panel" aria-label="Substitution history"><div class="overviewHead"><div><h2>Substitutions &amp; libero plan</h2><p>See who comes off and who comes in for every rotation. Libero replacements are shown separately.</p></div><span class="step">STEP 4 · CHANGE LOG</span></div><div id="historyList" class="historyList"></div></section>
+  <section id="planTools" class="tools no-print" aria-label="Save and share plan"><button type="button" class="btn primary" id="exportPlan">↓ Download my lineup (.json)</button><button type="button" class="btn" id="importPlan">↑ Load a saved lineup</button><input type="file" id="importInput" accept=".json,application/json" hidden><button type="button" class="btn" id="printPlan">Print rotations · 3 courts side by side</button><span class="hint" style="flex-basis:100%">For full-sized courts, print in Landscape. If your browser adds a date, time, or web address, turn off “Headers and footers” in print settings.</span><button type="button" class="btn danger" id="resetPlan">Reset planner</button></section>
+
+<section id="gameMode" hidden aria-label="Game day live lineup">
+  <div id="gameWelcome" class="gameIntro">
+    <strong id="gameWelcomeHeading">Ready to set your lineup?</strong>
+    <p>Set the six starters in <b>Plan lineup</b>, then start a set here. Your regular lineup plan stays unchanged while you track subs live. Select L1/L2 separately when a back-row middle is replaced.</p>
+    <div class="controls"><button type="button" class="btn" id="goPlan">Edit starting six</button><button type="button" class="btn primary" id="startGame">Start Set 1</button></div>
+    <div id="gameStartHint" class="hint" role="status" aria-live="polite" style="margin-top:9px"></div>
+  </div>
+  <div id="gameActive" hidden>
+    <div class="gameBanner"><div><strong>LIVE · <span id="liveSetLabel">Set 1</span></strong><p>Tap Next rotation only when your team wins the serve back. Substitutions update the current court immediately.</p></div><div class="gameActionBar"><button type="button" class="btn small" id="finishSet">Finish set · prepare next</button><button type="button" class="btn small" id="gameExport">Save match file ↓</button></div></div>
+    <div class="gameTop">
+      <section class="panel gamePaper" aria-label="Live game court">
+        <div class="gameSummary"><div class="gamePill"><small>Set</small><b id="gameSet">1</b></div><div class="gamePill"><small>Rotation</small><b id="gameRot">1 of 6</b></div><div class="gamePill"><small>Regular subs</small><b id="gameSubCount">0</b></div></div>
+        <div class="courtFrame gameCourtFrame"><svg id="gameCourt" viewBox="0 0 400 442" role="group" aria-label="Live on-court positions; tap a player to select a substitution">
+          <rect x="38" y="52" width="324" height="324" rx="2" fill="#efc88e" stroke="#b68951" stroke-width="3"/>
+          <path d="M38 52 H362" stroke="#243b52" stroke-width="7" stroke-dasharray="8 3"/>
+          <text x="200" y="29" text-anchor="middle" fill="#405465" font-size="14" font-weight="800">NET</text>
+          <path d="M38 160 H362" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>
+          <text x="200" y="407" text-anchor="middle" fill="#607381" font-size="13">END LINE</text><g id="gameCourtPlayers"></g></svg></div>
+        <div class="gameMainControls"><button class="btn" type="button" id="gameUndo">↶ Undo last action</button><button class="btn primary gameRotBtn" type="button" id="gameNext">Next rotation →</button></div>
+        <p class="gameHelp">When you advance, players rotate <b>1 → 6 → 5 → 4 → 3 → 2 → 1</b>. This is a court positioning tool: it does not automatically infer who won a rally.</p>
+        <div class="gameBox" style="margin:12px 0 0"><h3>Score (optional)</h3><div class="gameScore"><div class="gameScoreTeam"><span>OUR TEAM</span><button type="button" class="btn small" data-score="us" data-delta="-1" aria-label="Subtract our point">−</button><b id="gameScoreUs">0</b><button type="button" class="btn small primary" data-score="us" data-delta="1" aria-label="Add our point">+</button></div><div class="gameScoreTeam"><span>OPPONENT</span><button type="button" class="btn small" data-score="them" data-delta="-1" aria-label="Subtract opponent point">−</button><b id="gameScoreThem">0</b><button type="button" class="btn small primary" data-score="them" data-delta="1" aria-label="Add opponent point">+</button></div></div><p class="gameHelp">Scores are manual and do not rotate the team.</p></div>
+      </section>
+      <section class="panel gamePaper" aria-label="Live substitutions and libero changes">
+        <div class="gameBox"><h3>Substitute a player</h3><p>Tap a player on the court or select a position. Choose someone from the bench and tap Make substitution.</p><div class="gameFields"><label class="gameField">Player coming off<select id="gameSubOut"></select></label><label class="gameField">Player coming in<select id="gameSubIn"></select></label></div><div id="gameBackupHint" class="gameBackup"></div><button type="button" id="gameMakeSub" class="btn primary" style="width:100%">Make substitution</button></div>
+        <div class="gameBox"><h3>Libero replacement</h3><p>Your liberos replace a back-row middle. The middle returns automatically before that spot rotates to the front row.</p><label class="gameField">Who is playing libero now?<select id="gameLiveLibero"></select></label><p class="gameHelp" id="gameLiberoHint"></p></div>
+        <div class="gameBox"><h3>Available bench</h3><div id="gameBench" class="gameBench"></div></div>
+        <div class="gameBox"><h3>Recent game changes</h3><div id="gameHistory" class="gameLog"></div></div>
+        <div id="gameToast" class="toast" aria-live="polite" role="status"></div>
+      </section>
+    </div>
+    <section class="overview gameSixGrid" aria-label="Next six live rotations"><div class="overviewHead"><div><h2>Next six rotations</h2><p>A live projection with your current players. Future substitutions and libero changes are not assumed. The current player appears above their possible substitutes.</p></div><span class="step">LIVE PREVIEW</span></div><nav id="gameFormationTabs" class="formationTabs no-print" aria-label="Live court views"><button type="button" class="formationTab active" data-game-formation="rotation" aria-pressed="true">Rotationally</button><button type="button" class="formationTab" data-game-formation="serve" aria-pressed="false">Serve</button><button type="button" class="formationTab" data-game-formation="receive" aria-pressed="false">Serve Receive</button></nav><p id="gameFormationHint" class="formationLiveHint" hidden>These are your saved Serve / Receive diagrams with the players and movement arrows for each rotation. To edit the arrows, positions, or listed names, switch to Plan lineup.</p><div id="gameSixGrid" class="sixGrid"></div><div id="gameFormations" class="formationMiniGrid" hidden></div></section>
+  </div>
+  <div class="gameReview"><h3>Match controls</h3><div class="gameInlineActions"><button id="gameDownload" class="btn primary" type="button">↓ Download match backup</button><button id="gameLoad" class="btn" type="button">↑ Load match backup</button><button id="gameResetMatch" class="btn danger" type="button">New match (reset sets)</button><input id="gameLoadInput" type="file" accept=".json,application/json" hidden></div><div id="gameArchives"></div><p class="gameHelp">Game progress saves in this browser when supported. Download a backup before a match and between sets, especially when changing devices. This does not enforce USAV/NFHS substitution or libero-entry rules.</p></div>
+</section>
+
+  <div id="planFooter" class="footer">The names under players are possible replacements, not automatic substitutions. Use “Make a substitution” to put someone into the game. This is a lineup planning tool. It does not enforce league-specific libero or substitution rules. Serve and Serve Receive diagrams are adjustable illustrations; verify all overlap rules before a match.</div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const root=document.getElementById('planner');
+  if(!root || root.dataset.initialized) return;
+  root.dataset.initialized='true';
+  const $=id=>root.querySelector('#'+id);
+  const ZONES=[4,3,2,5,6,1];
+  const MOVE={1:6,6:5,5:4,4:3,3:2,2:1};
+  // Rotational starting positions for this team's 4-2: setters in opposite
+  // zones 4 and 1, outsides in opposite zones 2 and 5, middles in 3 and 6.
+  // The MOVE table rotates the *players*, not their defensive base spots.
+  const SLOTS=[
+    {id:'s1',role:'S1',zone:4,color:'setter'},
+    {id:'mb1',role:'MB1',zone:3,color:'middle'},
+    {id:'oh1',role:'OH1',zone:2,color:'outside'},
+    {id:'oh2',role:'OH2',zone:5,color:'outside'},
+    {id:'mb2',role:'MB2',zone:6,color:'middle'},
+    {id:'s2',role:'S2',zone:1,color:'setter'}
+  ];
+  const COLORS={setter:'#127b68',outside:'#246ca9',middle:'#8456a1',libero:'#bd4872'};
+  const STORE_KEY='volleyball-42-lineup-planner-2026-v1';
+  const defaultState=()=>({version:5,spotAlternates:Object.fromEntries(SLOTS.map(s=>[s.id,[]])),formationPositions:{serve:{},receive:{}},formationBackups:{},formationBackupsByRotation:{rotation:{},serve:{},receive:{}},formationHiddenByRotation:{rotation:{}},formationArrows:{serve:{},receive:{}},roster:Array.from({length:12},(_,i)=>({id:'a'+(i+1),name:'',jersey:''})),starters:Object.fromEntries(SLOTS.map(s=>[s.id,''])),subs:{},liberos:{l1:'',l2:''},liberoByRotation:{},rotation:1});
+  const roleName=s=>s.role.replace(/([A-Z]+)(\d)/,'$1 $2');
+  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function isValidRosterId(id){return state.roster.some(p=>p.id===id)}
+  function validState(value){
+    if(!value||!Array.isArray(value.roster)||!value.starters||typeof value.subs!=='object')throw Error('Not a lineup file.');
+    if(value.roster.length<6||value.roster.length>40)throw Error('A roster needs 6–40 players.');
+    const ids=new Set();const roster=value.roster.map((p,i)=>{
+      const id=String(p.id||'').slice(0,30);if(!id||ids.has(id))throw Error('Player IDs need to be unique.');ids.add(id);
+      return {id,name:String(p.name||'').slice(0,30),jersey:String(p.jersey||'').slice(0,6)};
+    });
+    const starters={};const used=new Set();
+    for(const slot of SLOTS){const id=String(value.starters[slot.id]||'');if(id&&(!ids.has(id)||used.has(id)))throw Error('Starting six has an unknown or duplicate player.');starters[slot.id]=id;if(id)used.add(id)}
+    const subs={};
+    for(let r=1;r<=6;r++){
+      const arr=value.subs[r]||value.subs[String(r)]||[];
+      if(!Array.isArray(arr)||arr.length>6)throw Error('Invalid substitutions in Rotation '+r);
+      subs[r]=arr.map(item=>({slot:String(item.slot||''),in:String(item.in||'')}));
+      if(subs[r].some(item=>!SLOTS.find(s=>s.id===item.slot)||!ids.has(item.in)))throw Error('Invalid player in Rotation '+r);
+      if(new Set(subs[r].map(item=>item.slot)).size!==subs[r].length)throw Error('A player slot is substituted twice in the same rotation.');
+    }
+    if(Object.values(starters).some(id=>!id)&&Object.values(subs).some(arr=>arr.length))throw Error('Fill all six starting spots before planning substitutions.');
+    // Import older planner files without losing starting six, substitutions, or roster.
+    const rawLib=value.liberos||{};
+    const liberos={l1:String(rawLib.l1||''),l2:String(rawLib.l2||'')};
+    const usedLib=new Set();
+    for(const key of ['l1','l2']){
+      const id=liberos[key];
+      if(id && (!ids.has(id)||used.has(id)||usedLib.has(id)))throw Error('Liberos must be two different bench players.');
+      if(id && Object.values(subs).some(a=>a.some(ev=>ev.in===id)))throw Error('A designated libero cannot also be used in regular substitutions.');
+      if(id)usedLib.add(id);
+    }
+    const liberoByRotation={};
+    for(let r=1;r<=6;r++){
+      const key=String(value.liberoByRotation?.[r]||'');
+      if(key && (!['l1','l2'].includes(key) || !liberos[key]))throw Error('Rotation '+r+' refers to an unassigned libero.');
+      liberoByRotation[r]=key;
+    }
+    // Backup choices are an extension to earlier saved lineup files. Older exports
+    // without this field are still valid and automatically gain an empty list.
+    const rawAlternates=value.spotAlternates||{};
+    const spotAlternates={};
+    for(const spot of SLOTS){
+      const choices=rawAlternates[spot.id]||[];
+      if(!Array.isArray(choices))throw Error('Invalid backups for '+spot.role);
+      spotAlternates[spot.id]=[...new Set(choices.map(id=>String(id)))].filter(id=>
+        ids.has(id) && !used.has(id) && !usedLib.has(id)
+      ).slice(0,34);
+    }
+    const formationPositions={serve:{},receive:{}};
+    for(const view of ['serve','receive'])for(let r=1;r<=6;r++){
+      const input=value.formationPositions?.[view]?.[r]||{};
+      if(input && (typeof input!=='object'||Array.isArray(input)))throw Error('Invalid formation positions.');
+      formationPositions[view][r]={};
+      for(const slot of SLOTS){
+        const pos=input?.[slot.id];if(!pos)continue;
+        const x=Number(pos.x),y=Number(pos.y);
+        if(!Number.isFinite(x)||!Number.isFinite(y))throw Error('Invalid coordinate in a formation.');
+        formationPositions[view][r][slot.id]={x:Math.max(13,Math.min(87,x)),y:Math.max(10,Math.min(83,y))};
+      }
+    }
+    const formationBackups={};
+    for(const slot of SLOTS){
+      const raw=value.formationBackups?.[slot.id];
+      if(raw===undefined)continue;
+      if(!Array.isArray(raw))throw Error('Invalid formation backup list.');
+      formationBackups[slot.id]=[...new Set(raw.map(x=>String(x)))].filter(id=>ids.has(id)).slice(0,34);
+    }
+    // New per-rotation, per-view names take priority over the old shared backup list.
+    // Keep that shared list for backward compatibility with existing saved lineups.
+    const formationBackupsByRotation={rotation:{},serve:{},receive:{}};
+    const formationArrows={rotation:{},serve:{},receive:{}};
+    for(const kind of ['rotation','serve','receive'])for(let r=1;r<=6;r++){
+      const rawNames=value.formationBackupsByRotation?.[kind]?.[r]||{};
+      const rawArrows=value.formationArrows?.[kind]?.[r]||{};
+      if(typeof rawNames!=='object'||rawNames===null||Array.isArray(rawNames))throw Error('Invalid rotation name lists.');
+      if(typeof rawArrows!=='object'||rawArrows===null||Array.isArray(rawArrows))throw Error('Invalid movement arrows.');
+      formationBackupsByRotation[kind][r]={};formationArrows[kind][r]={};
+      for(const slot of SLOTS){
+        if(Object.prototype.hasOwnProperty.call(rawNames,slot.id)){
+          if(!Array.isArray(rawNames[slot.id]))throw Error('Invalid extra names in rotation '+r);
+          formationBackupsByRotation[kind][r][slot.id]=[...new Set(rawNames[slot.id].map(x=>String(x)))].filter(x=>ids.has(x)).slice(0,34);
+        }
+        const arrow=rawArrows[slot.id];if(!arrow)continue;
+        const x=Number(arrow.x),y=Number(arrow.y);
+        if(!Number.isFinite(x)||!Number.isFinite(y))throw Error('Invalid movement arrow in rotation '+r);
+        formationArrows[kind][r][slot.id]={x:Math.max(5,Math.min(95,x)),y:Math.max(5,Math.min(94,y))};
+      }
+    }
+    const formationHiddenByRotation={rotation:{}};
+    for(let r=1;r<=6;r++){
+      const raw=value.formationHiddenByRotation?.rotation?.[r]||{};
+      if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid hidden rotation spots.');
+      formationHiddenByRotation.rotation[r]={};
+      for(const slot of SLOTS)if(raw[slot.id]===true)formationHiddenByRotation.rotation[r][slot.id]=true;
+    }
+    const result={version:6,roster,starters,subs,liberos,liberoByRotation,spotAlternates,formationPositions,formationBackups,formationBackupsByRotation,formationHiddenByRotation,formationArrows,rotation:Number(value.rotation)||1};
+    result.rotation=Math.min(6,Math.max(1,Math.round(result.rotation)));
+    const states=simulate(result);if(states.some(v=>v.invalid.length))throw Error('Substitutions cause duplicate players on the court.');
+    return result;
+  }
+  let state=defaultState();
+  try{const raw=localStorage.getItem(STORE_KEY);if(raw)state=validState(JSON.parse(raw))}catch(e){/* browser may prohibit storage; app stays usable */}
+  function rosterPlayer(id){return state.roster.find(p=>p.id===id)}
+  function playerName(id){const p=rosterPlayer(id);if(!p)return 'Open';const n=p.name.trim()||('Athlete '+(state.roster.indexOf(p)+1));return (p.jersey.trim()?'#'+p.jersey.trim()+' ':'')+n}
+  function shortName(id,n=11){const p=rosterPlayer(id);if(!p)return 'Open';const name=p.name.trim()||('Athlete '+(state.roster.indexOf(p)+1));return name.length>n?name.slice(0,n-1)+'…':name}
+  function jerseyLabel(id){const p=rosterPlayer(id);return p?.jersey?.trim()?'#'+p.jersey.trim():'—'}
+  function liberoKeyName(key){return key==='l1'?'L1':'L2'}
+  function displayedOccupants(view){
+    const active=view.liberoKey||'';
+    return view.occupants.map(o=>{
+      const isMiddleBack=o.color==='middle' && [1,5,6].includes(o.currentZone);
+      if(active && isMiddleBack && view.liberoId){return {...o,shownAthlete:view.liberoId,shownRole:liberoKeyName(active),shownColor:'libero',isLibero:true}}
+      return {...o,shownAthlete:o.athlete,shownRole:o.role,shownColor:o.color,isLibero:false};
+    });
+  }
+  function nextZone(zone,turns){let n=zone;for(let i=0;i<turns;i++)n=MOVE[n];return n}
+  function simulate(data=state){
+    let live={...data.starters};const result=[];
+    for(let r=1;r<=6;r++){
+      const invalid=[],valid=[];
+      for(const event of(data.subs[r]||[])){
+        if(!SLOTS.some(s=>s.id===event.slot) || !data.roster.some(p=>p.id===event.in)){invalid.push(event);continue}
+        const playing=new Set(Object.values(live).filter(Boolean));
+        if(playing.has(event.in) || Object.values(data.liberos||{}).includes(event.in)){invalid.push(event);continue}
+        const out=live[event.slot];live[event.slot]=event.in;valid.push({...event,out});
+      }
+      const occupants=SLOTS.map(s=>({...s,athlete:live[s.id],currentZone:nextZone(s.zone,r-1)}));
+      const liberoKey=String(data.liberoByRotation?.[r]||'');
+      const liberoId=liberoKey?data.liberos?.[liberoKey]||'':'';
+      const backMiddle=occupants.find(o=>o.color==='middle'&&[1,5,6].includes(o.currentZone));
+      if(liberoId && (Object.values(live).includes(liberoId) || !backMiddle))invalid.push({liberoKey});
+      const playing=new Set(Object.values(live).filter(Boolean));
+      if(liberoId&&backMiddle){playing.delete(backMiddle.athlete);playing.add(liberoId)}
+      result.push({rotation:r,occupants,invalid,events:valid,playing,liberoKey,liberoId,backMiddle});
+    }
+    return result;
+  }
+  function getCurrent(){return simulate()[state.rotation-1]}
+  function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));$('saveLabel').textContent='Saved in this browser'}catch(e){$('saveLabel').textContent='Export to save your plan'}}
+  function msg(text,bad=false){const el=$('toast');el.textContent=text;el.className='toast show '+(bad?'bad':'good')}
+  function clearMsg(){$('toast').className='toast';$('toast').textContent=''}
+  function renderStarterCards(){
+    $('starterCards').innerHTML=[4,3,2,5,6,1].map(z=>{
+      const slot=SLOTS.find(s=>s.zone===z);
+      const options='<option value="">Select athlete</option>'+state.roster.map(p=>`<option value="${escapeHtml(p.id)}" ${state.starters[slot.id]===p.id?'selected':''}>${escapeHtml(playerName(p.id))}</option>`).join('');
+      return `<div class="slotCard"><div class="slotTop"><span class="roleChip">${slot.role}</span><span class="zoneChip">${z}</span></div><select data-slot="${slot.id}" aria-label="Starting player ${slot.role}, position ${z}">${options}</select><div class="slotHelp">${[2,3,4].includes(z)?'Front row':'Back row'}</div></div>`;
+    }).join('');
+    const count=Object.values(state.starters).filter(Boolean).length;
+    $('starterStatus').textContent=count===6?'Starting six selected':`${count} of 6 starting spots filled`;
+  }
+  function renderRoster(){
+    $('rosterRows').innerHTML=state.roster.map((p,i)=>`<div class="rosterRow" data-player="${escapeHtml(p.id)}"><label>${i+1}</label><input aria-label="Player ${i+1} name" type="text" maxlength="30" value="${escapeHtml(p.name)}" data-field="name" placeholder="Athlete ${i+1}"><input aria-label="Player ${i+1} jersey number" type="text" maxlength="6" value="${escapeHtml(p.jersey)}" data-field="jersey" placeholder="—"></div>`).join('');
+    $('removePlayer').disabled=state.roster.length<=6 || Object.values(state.starters).includes(state.roster[state.roster.length-1].id) || Object.values(state.subs).some(a=>a.some(e=>e.in===state.roster[state.roster.length-1].id)) || Object.values(state.liberos).includes(state.roster[state.roster.length-1].id);
+    $('addPlayer').disabled=state.roster.length>=40;
+  }
+  // All athletes associated with a rotating lineup slot. The starting player
+  // becomes a backup if a substitute is currently on the court in that spot.
+  // Planned regular substitutions count as an automatic association.
+  function associatedSpotPlayers(slotId){
+    const fromHistory=Object.values(state.subs).flat().filter(event=>event.slot===slotId).map(event=>event.in);
+    const ids=[state.starters[slotId],...(state.spotAlternates?.[slotId]||[]),...fromHistory];
+    return [...new Set(ids)].filter(id=>id && rosterPlayer(id));
+  }
+  function alternatesForSpot(occupant,view){
+    let ids=associatedSpotPlayers(occupant.id);
+    if(occupant.color==='middle' && [1,5,6].includes(occupant.currentZone)){
+      ids.push(...Object.values(state.liberos).filter(Boolean));
+    }
+    return [...new Set(ids)].filter(id=>id!==occupant.shownAthlete && !view.playing.has(id)).map(id=>({
+      id,
+      liberoKey:Object.keys(state.liberos).find(key=>state.liberos[key]===id)||''
+    }));
+  }
+  function renderBackupSetup(){
+    const occupied=new Set(Object.values(state.starters).filter(Boolean));
+    const designated=new Set(Object.values(state.liberos).filter(Boolean));
+    $('backupRows').innerHTML=SLOTS.map(slot=>{
+      const current=state.starters[slot.id];
+      const explicit=state.spotAlternates?.[slot.id]||[];
+      const historical=new Set(Object.values(state.subs).flat().filter(e=>e.slot===slot.id).map(e=>e.in));
+      const options=state.roster.filter(p=>!occupied.has(p.id)&&!designated.has(p.id)&&!explicit.includes(p.id)&&(p.name.trim()||p.jersey.trim()));
+      const chips=associatedSpotPlayers(slot.id).filter(id=>id!==current).map(id=>{
+        const canRemove=explicit.includes(id);
+        return `<span class="backupChip">${escapeHtml(playerName(id))}${canRemove?`<button type="button" data-remove-backup="${escapeHtml(slot.id)}" data-athlete="${escapeHtml(id)}" aria-label="Remove ${escapeHtml(playerName(id))} as a backup for ${escapeHtml(slot.role)}">×</button>`:''}${historical.has(id)&&!canRemove?' <span title="Recorded substitution">· planned sub</span>':''}</span>`;
+      }).join('');
+      return `<div class="backupRow"><div class="backupRowHead"><strong>${escapeHtml(slot.role)} · ${escapeHtml(shortName(current,22))}</strong><span>${chips?'Possible replacements':'No backups selected yet'}</span></div><div class="backupAdd"><select data-backup-select="${escapeHtml(slot.id)}" aria-label="Choose a backup for ${escapeHtml(slot.role)}"><option value="">Choose a backup athlete</option>${options.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(playerName(p.id))}</option>`).join('')}</select><button type="button" class="btn small" data-add-backup="${escapeHtml(slot.id)}" ${options.length?'':'disabled'}>Add</button></div>${chips?`<div class="backupChips">${chips}</div>`:''}</div>`;
+    }).join('');
+  }
+  function renderBench(){
+    const thisRot=getCurrent(); const bench=state.roster.filter(p=>!thisRot.playing.has(p.id));
+    $('benchStrip').innerHTML=`<span>${bench.length} player${bench.length===1?'':'s'} off court in Rotation ${state.rotation}:</span><div class="benchNames">${bench.map(p=>{
+      const lib=['l1','l2'].find(key=>state.liberos[key]===p.id);
+      return `<span class="benchTag">${lib?liberoKeyName(lib)+' · ':''}${escapeHtml(playerName(p.id))}</span>`;
+    }).join('')||'<span class="benchTag">No bench players</span>'}</div>`;
+  }
+  function renderLiberoSetup(){
+    const usedRegular=new Set(Object.values(state.subs).flat().map(ev=>ev.in));
+    $('liberoSetupFields').innerHTML=['l1','l2'].map(key=>{
+      const chosen=state.liberos[key]||'';
+      const other=state.liberos[key==='l1'?'l2':'l1'];
+      const options='<option value="">Choose a libero</option>'+state.roster.filter(p=>!Object.values(state.starters).includes(p.id) && !usedRegular.has(p.id) && p.id!==other).map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===chosen?'selected':''}>${escapeHtml(playerName(p.id))}</option>`).join('');
+      return `<label class="liberoField">${liberoKeyName(key)} · Libero ${key==='l1'?'1':'2'}<select data-libero-designation="${key}" aria-label="Choose libero ${key==='l1'?'1':'2'}">${options}</select></label>`;
+    }).join('');
+  }
+  function renderLiberoCurrent(){
+    const select=$('liberoCurrent');
+    const options='<option value="">No libero — middle stays in</option>'+['l1','l2'].filter(key=>state.liberos[key]).map(key=>`<option value="${key}" ${state.liberoByRotation[state.rotation]===key?'selected':''}>${liberoKeyName(key)} · ${escapeHtml(playerName(state.liberos[key]))}</option>`).join('');
+    select.innerHTML=options;
+    const view=getCurrent();
+    $('liberoStatus').textContent=view.liberoId&&view.backMiddle?`${liberoKeyName(view.liberoKey)} replaces ${view.backMiddle.role} in Zone ${view.backMiddle.currentZone}.`:'The back-row middle stays on the court this rotation.';
+  }
+  function renderNav(){
+    $('rotationButtons').innerHTML=Array.from({length:6},(_,i)=>`<button type="button" class="rbtn ${state.rotation===i+1?'active':''}" data-r="${i+1}" aria-label="Show rotation ${i+1}" aria-current="${state.rotation===i+1?'true':'false'}">R${i+1}</button>`).join('');
+    $('previous').disabled=state.rotation===1;
+    $('next').disabled=state.rotation===6;
+    $('mainRotationTitle').textContent='Rotation '+state.rotation;
+  }
+  const NS='http://www.w3.org/2000/svg';
+  function svgEl(name,attrs,text){const el=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs||{}))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=String(text);return el}
+  const zonePoint={4:[98,106],3:[200,106],2:[302,106],5:[98,285],6:[200,285],1:[302,285]};
+  function renderMainCourt(){
+    const data=getCurrent();const g=$('courtPlayers');g.replaceChildren();
+    for(const o of displayedOccupants(data)){
+      const [x,y]=zonePoint[o.currentZone];const gp=svgEl('g',{'aria-label':`${o.shownRole}, ${playerName(o.shownAthlete)}, zone ${o.currentZone}`});
+      const bg=svgEl('circle',{cx:x,cy:y,r:27,fill:COLORS[o.shownColor],stroke:'#fff','stroke-width':3});
+      gp.appendChild(bg);
+      gp.appendChild(svgEl('text',{x,y:y+5,'text-anchor':'middle','font-size':13,'font-weight':850,fill:'white'},o.shownRole));
+      gp.appendChild(svgEl('text',{x,y:y+45,'text-anchor':'middle','font-size':13,'font-weight':850,fill:'#243f50'},shortName(o.shownAthlete,13)));
+      const p=rosterPlayer(o.shownAthlete);if(p?.jersey){gp.appendChild(svgEl('text',{x:x+25,y:y-23,'text-anchor':'middle','font-size':10,'font-weight':850,fill:'#17435b'},'#'+p.jersey))}
+      g.appendChild(gp);
+    }
+    const setter=data.occupants.find(o=>o.color==='setter'&&[2,3,4].includes(o.currentZone));
+    $('frontSetter').textContent='Front-row setter: '+(setter&&setter.athlete?playerName(setter.athlete):'Choose starters');
+    $('courtSummary').textContent='3 front · 3 back';
+  }
+  function renderSubControls(){
+    const thisRot=getCurrent();
+    const existingSlots=new Set((state.subs[state.rotation]||[]).map(x=>x.slot));
+    const options=thisRot.occupants.filter(o=>!existingSlots.has(o.id)).map(o=>`<option value="${o.id}">${escapeHtml(playerName(o.athlete))} · ${o.role} (Z${o.currentZone})</option>`);
+    const chosen=$('subOut').value;
+    $('subOut').innerHTML=options.join('')||'<option value="">All six positions substituted</option>';
+    if(options.length&&options.some(x=>x.includes('value="'+chosen+'"')))$('subOut').value=chosen;
+    const occupiedSlots=new Set(thisRot.occupants.map(o=>o.athlete));
+    const designated=new Set(Object.values(state.liberos).filter(Boolean));
+    const bench=state.roster.filter(p=>!occupiedSlots.has(p.id) && !designated.has(p.id));
+    const chosenIn=$('subIn').value;
+    $('subIn').innerHTML=bench.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(playerName(p.id))}</option>`).join('')||'<option value="">No regular substitutes available</option>';
+    if(bench.some(p=>p.id===chosenIn))$('subIn').value=chosenIn;
+    $('makeSub').disabled=bench.length===0||options.length===0||Object.values(state.starters).some(id=>!id);
+    const entries=state.subs[state.rotation]||[];
+    $('subList').innerHTML=entries.map((ev,i)=>{
+      const event=thisRot.events.find(e=>e.slot===ev.slot&&e.in===ev.in);
+      const who=thisRot.occupants.find(o=>o.id===ev.slot);
+      return `<div class="subRecord"><span><strong>${escapeHtml(playerName(event?.out))}</strong> → <strong>${escapeHtml(playerName(ev.in))}</strong> · Z${who?.currentZone||'?'}</span><button type="button" data-undo="${i}" aria-label="Undo substitution ${i+1}">Undo</button></div>`;
+    }).join('');
+  }
+  function renderMini(){
+    const views=simulate();
+    $('sixGrid').innerHTML=views.map(v=>{
+      const shown=displayedOccupants(v);
+      const ordered=ZONES.map(zone=>shown.find(o=>o.currentZone===zone));
+      return `<button type="button" class="miniCard ${state.rotation===v.rotation?'selected':''}" data-rotation="${v.rotation}" aria-label="Open rotation ${v.rotation}"><div class="miniTop"><strong>Rotation ${v.rotation}</strong><span>${v.events.length?`${v.events.length} regular sub${v.events.length===1?'':'s'}`:'No regular subs'}</span></div><div class="miniCourt"><div class="miniNet"></div><div class="mini10"></div><div class="miniPlayers">${ordered.map(o=>{
+        const hidden=!!state.formationHiddenByRotation?.rotation?.[v.rotation]?.[o.id];
+        const backups=formationAlternateIds(o,v,false,'rotation',v.rotation);
+        const backupHtml=backups.map(id=>`<span class="miniAlternate">${escapeHtml(playerName(id))}</span>`).join('');
+        return `<div class="miniSpot ${hidden?'diagramHidden':''}" data-mini-slot="${escapeHtml(o.id)}" data-mini-rotation="${v.rotation}" title="Tap to edit ${escapeHtml(o.shownRole)} in Rotation ${v.rotation}">${hidden?'<span class="hiddenHint">Hidden in handout<br>Tap to edit / restore</span>':`<span class="miniRole ${o.shownColor}" title="Zone ${o.currentZone}: ${escapeHtml(o.shownRole)}">${escapeHtml(o.shownRole)}</span><div class="miniNames"><span class="miniCurrent">${escapeHtml(playerName(o.shownAthlete))}</span>${backupHtml}</div>`}</div>`;
+      }).join('')}</div></div></button>`;
+    }).join('');
+  }
+  // Rotationally: add/remove backup names or hide a visual spot in any one rotation.
+  // This changes the diagram and printout only; six legal on-court players remain in the lineup.
+  let rotationDiagramSelected={rotation:1,slot:'s1'};
+  function renderRotationDiagramEditor(){
+    const target=$('rotationEditor');if(!target)return;
+    const r=rotationDiagramSelected.rotation;
+    const view=simulate()[r-1];
+    if(!view){target.textContent='Choose a rotation to edit.';return;}
+    const occupants=displayedOccupants(view);
+    const chosen=occupants.find(o=>o.id===rotationDiagramSelected.slot)||occupants[0];
+    rotationDiagramSelected.slot=chosen.id;
+    const hidden=!!state.formationHiddenByRotation?.rotation?.[r]?.[chosen.id];
+    const extras=formationAlternateIds(chosen,view,false,'rotation',r);
+    const options=state.roster.filter(p=>p.id!==chosen.shownAthlete&&!view.playing.has(p.id)&&!extras.includes(p.id)&&(p.name.trim()||p.jersey.trim()));
+    const allowedOptions=options.filter(p=>!Object.values(state.liberos).includes(p.id)||(chosen.color==='middle'&&[1,5,6].includes(chosen.currentZone)));
+    target.innerHTML=`<div><h3>Rotationally · Edit who appears</h3><p class="hint" style="margin:5px 0 0">Tap any player group in the six rotations above, or choose a rotation and position below. Change the extra names or hide a group <b>in this diagram only</b>. This does not remove a girl from the actual lineup.</p></div>
+      <div class="rotationSelectors"><label>Rotation<select id="diagramEditRotation" aria-label="Choose rotation to edit">${Array.from({length:6},(_,i)=>`<option value="${i+1}" ${r===i+1?'selected':''}>Rotation ${i+1}</option>`).join('')}</select></label>
+      <label>Position on court<select id="diagramEditSlot" aria-label="Choose position to edit">${occupants.slice().sort((a,b)=>ZONES.indexOf(a.currentZone)-ZONES.indexOf(b.currentZone)).map(o=>`<option value="${escapeHtml(o.id)}" ${o.id===chosen.id?'selected':''}>${escapeHtml(o.shownRole)} · ${escapeHtml(playerName(o.shownAthlete))}</option>`).join('')}</select></label></div>
+      <div style="border-top:1px solid #deebf1;padding-top:10px"><strong class="hint">OTHER NAMES LISTED UNDER ${escapeHtml(chosen.shownRole)} IN ROTATION ${r}</strong>
+      <div class="formationChips" style="margin-top:8px">${extras.length?extras.map(id=>`<span class="formationChip">${escapeHtml(playerName(id))}<button type="button" data-diagram-remove="${escapeHtml(id)}" aria-label="Remove ${escapeHtml(playerName(id))} from this rotation">×</button></span>`).join(''):'<span class="hint">No extra names listed.</span>'}</div>
+      <div class="formationAddRow" style="margin-top:10px"><select id="diagramEditAdd" aria-label="Choose a player to list under this spot"><option value="">Choose player to add</option>${allowedOptions.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(playerName(p.id))}</option>`).join('')}</select><button type="button" class="btn small primary" data-diagram-add="true">+ Add name</button><button type="button" class="btn small ghost" data-diagram-clear="true">Clear extra names</button></div></div>
+      <div class="rotationEditorActions" style="border-top:1px solid #deebf1;padding-top:10px"><label class="rotationToggle"><input type="checkbox" id="diagramEditHide" ${hidden?'checked':''}/> Hide ${escapeHtml(chosen.shownRole)} bubble and names in <b>Rotation ${r}</b></label><button type="button" class="btn small ghost" data-diagram-showall="true">Show all six groups in this rotation</button></div>`;
+  }
+  function updateRotationDiagramNames(ids){
+    const {rotation:r,slot}=rotationDiagramSelected;
+    state.formationBackupsByRotation??={rotation:{},serve:{},receive:{}};
+    state.formationBackupsByRotation.rotation??={};
+    state.formationBackupsByRotation.rotation[r]??={};
+    state.formationBackupsByRotation.rotation[r][slot]=[...new Set(ids)].filter(isValidRosterId).slice(0,34);
+    persist();renderMini();renderRotationDiagramEditor();renderGame();
+  }
+  $('rotationEditor').addEventListener('change',e=>{
+    if(e.target.id==='diagramEditRotation'){
+      rotationDiagramSelected.rotation=Math.min(6,Math.max(1,Number(e.target.value)||1));
+      renderRotationDiagramEditor();return;
+    }
+    if(e.target.id==='diagramEditSlot'){
+      rotationDiagramSelected.slot=e.target.value;renderRotationDiagramEditor();return;
+    }
+    if(e.target.id==='diagramEditHide'){
+      const {rotation:r,slot}=rotationDiagramSelected;
+      state.formationHiddenByRotation??={rotation:{}};
+      state.formationHiddenByRotation.rotation??={};
+      state.formationHiddenByRotation.rotation[r]??={};
+      if(e.target.checked)state.formationHiddenByRotation.rotation[r][slot]=true;
+      else delete state.formationHiddenByRotation.rotation[r][slot];
+      persist();renderMini();renderRotationDiagramEditor();return;
+    }
+  });
+  $('rotationEditor').addEventListener('click',e=>{
+    const {rotation:r,slot}=rotationDiagramSelected;
+    const view=simulate()[r-1],o=displayedOccupants(view).find(o=>o.id===slot);
+    if(!o)return;
+    const extras=formationAlternateIds(o,view,false,'rotation',r);
+    const rm=e.target.closest('[data-diagram-remove]');
+    if(rm){updateRotationDiagramNames(extras.filter(id=>id!==rm.dataset.diagramRemove));return;}
+    if(e.target.closest('[data-diagram-clear]')){updateRotationDiagramNames([]);return;}
+    if(e.target.closest('[data-diagram-add]')){
+      const id=$('diagramEditAdd')?.value||'';
+      if(!id||!isValidRosterId(id)||id===o.shownAthlete||view.playing.has(id))return;
+      updateRotationDiagramNames([...extras,id]);return;
+    }
+    if(e.target.closest('[data-diagram-showall]')){
+      state.formationHiddenByRotation??={rotation:{}};
+      state.formationHiddenByRotation.rotation[r]={};
+      persist();renderMini();renderRotationDiagramEditor();
+    }
+  });
+
+  function renderHistory(){
+    const views=simulate();
+    $('historyList').innerHTML=views.map(v=>{
+      const changes=v.events.map(ev=>{
+        const spot=v.occupants.find(o=>o.id===ev.slot);
+        return `<span class="historyEvent"><strong>Regular sub:</strong> ${escapeHtml(playerName(ev.out))} → ${escapeHtml(playerName(ev.in))} · Zone ${spot?.currentZone||'?'}</span>`;
+      });
+      if(v.liberoId&&v.backMiddle){
+        changes.push(`<span class="historyEvent libero"><strong>${liberoKeyName(v.liberoKey)}:</strong> ${escapeHtml(playerName(v.liberoId))} for ${escapeHtml(playerName(v.backMiddle.athlete))} · Zone ${v.backMiddle.currentZone}</span>`);
+      }
+      return `<div class="historyRow"><div class="historyRot">Rotation ${v.rotation}</div><div class="historyEvents">${changes.join('')||'<span class="historyEmpty">No changes planned</span>'}</div></div>`;
+    }).join('');
+  }
+
+  // Each lineup slot is the identity of the entire visual group. Dragging it
+  // never swaps player IDs or edits the official rotational starting lineup.
+  let planFormationView='rotation';
+  let gameFormationView='rotation';
+  let formationSelected={rotation:1,slot:'s1'};
+  const FORM_DEF={4:{x:18,y:17},3:{x:50,y:17},2:{x:82,y:17},5:{x:18,y:52},6:{x:50,y:52},1:{x:82,y:52}};
+  const validFormationViews=['serve','receive'];
+  function formationCoords(view,r,o){
+    const saved=state.formationPositions?.[view]?.[r]?.[o.id];
+    if(saved)return saved;
+    const z=nextZone(o.zone,r-1);
+    if(view==='serve'&&z===1)return {x:82,y:81};
+    return {...FORM_DEF[z]};
+  }
+  function formationAlternateIds(o,view,live=false,kind='serve',r=view.rotation){
+    const byRotation=state.formationBackupsByRotation?.[kind]?.[r]||{};
+    const edited=Object.prototype.hasOwnProperty.call(byRotation,o.id)?byRotation[o.id]:
+      Object.prototype.hasOwnProperty.call(state.formationBackups||{},o.id)?state.formationBackups[o.id]:null;
+    if(edited!==null){
+      return edited.filter(id=>id!==o.shownAthlete&&rosterPlayer(id)&&!
+        (live?view.onCourt.has(id):view.playing.has(id))&&
+        (!Object.values(state.liberos).includes(id)||(o.color==='middle'&&[1,5,6].includes(o.currentZone))));
+    }
+    return live?gameAlternateIds(o,view):alternatesForSpot(o,view).map(p=>p.id);
+  }
+  function formationGroupMarkup(o,view,r,kind,live=false,editable=true){
+    const pos=formationCoords(kind,r,o);
+    const name=escapeHtml(playerName(o.shownAthlete));
+    const backups=formationAlternateIds(o,view,live,kind,r);
+    const color=o.shownColor;
+    const displayBackups=backups.slice(0,3).map(id=>`<span class="formationAlt">${escapeHtml(playerName(id))}</span>`).join('');
+    const more=backups.length>3?`<span class="formationExtra">+${backups.length-3} more</span>`:'';
+    return `<div class="formationGroup ${editable&&formationSelected.slot===o.id&&formationSelected.rotation===r&&planFormationView===kind?'selected':''}" data-formation-slot="${escapeHtml(o.id)}" data-formation-rotation="${r}" style="left:${pos.x}%;top:${pos.y}%" ${editable?'role="button" tabindex="0"':''} aria-label="${escapeHtml(o.shownRole)}, ${name}${editable?', drag or tap to edit':''}"><span class="formationCircle ${escapeHtml(color)}">${escapeHtml(o.shownRole)}</span><span class="formationFirst">${name}</span>${displayBackups}${more}</div>`;
+  }
+  function formationArrowMarkup(shown,r,kind){
+    const arrows=state.formationArrows?.[kind]?.[r]||{};
+    const lines=shown.filter(o=>arrows[o.id]).map(o=>{
+      const p=formationCoords(kind,r,o),a=arrows[o.id];
+      const dx=a.x-p.x,dy=a.y-p.y,length=Math.hypot(dx,dy);
+      if(length<4)return '';
+      // Draw the head as an actual triangle, not an SVG marker. This stays visible in print/PDF.
+      const ux=dx/length,uy=dy/length,sideX=-uy,sideY=ux;
+      const headLength=Math.min(5.2,length*.4),headWidth=2.2;
+      const baseX=a.x-ux*headLength,baseY=a.y-uy*headLength;
+      const tip=`${a.x.toFixed(2)},${a.y.toFixed(2)}`;
+      const wing1=`${(baseX+sideX*headWidth).toFixed(2)},${(baseY+sideY*headWidth).toFixed(2)}`;
+      const wing2=`${(baseX-sideX*headWidth).toFixed(2)},${(baseY-sideY*headWidth).toFixed(2)}`;
+      return `<line x1="${p.x}" y1="${p.y}" x2="${baseX}" y2="${baseY}" stroke="#ffffff" stroke-width="5" />`+
+        `<line x1="${p.x}" y1="${p.y}" x2="${baseX}" y2="${baseY}" stroke="#176591" stroke-width="2.7" />`+
+        `<polygon points="${tip} ${wing1} ${wing2}" fill="#176591" stroke="#ffffff" stroke-width=".55" stroke-linejoin="round"/>`;
+    }).join('');
+    return `<svg class="formationArrowLayer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>`;
+  }
+  function formationBoardHtml(view,r,kind,live=false,editable=true,extra=''){
+    const shown=live?view.occupants:displayedOccupants(view);
+    return `<section class="formationCard" aria-label="${kind==='serve'?'Serve':'Serve receive'} rotation ${r}"><div class="formationCardTop"><strong>Rotation ${r}</strong><span>${extra|| (kind==='serve'?'Serving':'Receiving')}</span></div><div class="formationCourt ${editable&&formationArrowPlacement?.rotation===r&&formationArrowPlacement.kind===kind?'arrowTargetMode':''}" data-formation-board="true" data-kind="${kind}" data-r="${r}" data-live="${live?'true':'false'}"><div class="formationWood"></div><div class="formationNet"></div><div class="formationTen"></div><div class="formationEnd"></div><div class="formationServerBand"></div><span class="formationNetLabel">NET</span>${formationArrowMarkup(shown,r,kind)}${shown.map(o=>formationGroupMarkup(o,view,r,kind,live,editable)).join('')}</div></section>`;
+  }
+  function formationRenderedView(r){return simulate()[r-1]}
+  let formationArrowPlacement=null;
+  function setFormationTab(kind){
+    formationArrowPlacement=null;
+    planFormationView=kind;
+    root.querySelectorAll('[data-formation-view]').forEach(b=>{
+      b.classList.toggle('active',b.dataset.formationView===kind);
+      b.setAttribute('aria-pressed',String(b.dataset.formationView===kind));
+    });
+    $('sixGrid').hidden=kind!=='rotation';
+    $('rotationEditor').hidden=kind!=='rotation';
+    $('formationEditor').hidden=kind==='rotation';
+    if(kind==='rotation')renderRotationDiagramEditor();
+    else renderFormationEditor();
+  }
+  function renderFormationEditor(){
+    if(planFormationView==='rotation')return;
+    if(!state.formationPositions)state.formationPositions={serve:{},receive:{}};
+    if(!state.formationBackupsByRotation)state.formationBackupsByRotation={serve:{},receive:{}};
+    if(!state.formationArrows)state.formationArrows={serve:{},receive:{}};
+    $('formationCards').innerHTML=simulate().map(v=>formationBoardHtml(v,v.rotation,planFormationView)).join('');
+    renderFormationSelected();
+  }
+  function renderFormationSelected(){
+    const v=formationRenderedView(formationSelected.rotation);
+    const o=displayedOccupants(v).find(o=>o.id===formationSelected.slot);
+    if(!o){$('formationSelected').textContent='Tap a player circle to edit the list under it.';return}
+    const selected=formationSelected,kind=planFormationView,r=selected.rotation;
+    const names=formationAlternateIds(o,v,false,kind,r);
+    const eligible=state.roster.filter(p=>p.id!==o.shownAthlete&&!v.playing.has(p.id)&&!names.includes(p.id)&&(p.name.trim()||p.jersey.trim()));
+    const chips=names.map(id=>`<span class="formationChip">${escapeHtml(playerName(id))}<button type="button" data-form-remove="${escapeHtml(id)}" aria-label="Remove ${escapeHtml(playerName(id))} from ${escapeHtml(o.shownRole)} in Rotation ${r}">×</button></span>`).join('')||'<span class="hint">No other players listed.</span>';
+    const arrow=state.formationArrows?.[kind]?.[r]?.[o.id];
+    const arrowStatus=formationArrowPlacement?.kind===kind&&formationArrowPlacement.rotation===r&&formationArrowPlacement.slot===o.id;
+    const target=arrow||{x:50,y:45};
+    $('formationSelected').innerHTML=`<div><h3>Edit ${escapeHtml(o.shownRole)} · Rotation ${r} · ${kind==='serve'?'Serve':'Serve Receive'}</h3><p><b>On court:</b> ${escapeHtml(playerName(o.shownAthlete))}. The extra names below apply <b>only to Rotation ${r} in ${kind==='serve'?'Serve':'Serve Receive'}</b>. Your lineup and real substitutions won't change.</p></div><div class="formationEditCols"><div><strong class="hint">NAMES UNDER THIS PLAYER · THIS ROTATION ONLY</strong><div class="formationChips" style="margin-top:8px">${chips}</div><div class="formationAddRow" style="margin-top:9px"><select id="formationAddName" aria-label="Add a player name to this rotation"><option value="">Choose player to add</option>${eligible.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(playerName(p.id))}</option>`).join('')}</select><button class="btn primary small" type="button" data-form-add="true">+ Add name</button></div><button type="button" class="btn small ghost" data-form-clear-names="true" style="margin-top:9px">Clear extras in this rotation</button></div><div><strong class="hint">MOVE THIS GROUP</strong><p>Drag the circle on the court, or use these buttons.</p><div class="formationArrows" style="margin-top:9px"><button type="button" data-form-nudge="left" aria-label="Move group left">←</button><button type="button" data-form-nudge="up" aria-label="Move group up">↑</button><button type="button" data-form-nudge="down" aria-label="Move group down">↓</button><button type="button" data-form-nudge="right" aria-label="Move group right">→</button></div><button type="button" class="btn small" data-form-reset-spot="true" style="margin-top:10px">Reset group's location</button></div></div><div style="border-top:1px solid #d9e6ee;padding-top:12px"><strong class="hint">MOVEMENT ON CONTACT · THIS ROTATION ONLY</strong><p style="margin-top:4px">Create one arrow from this circle to where she should go as the ball is contacted. You can change the arrow later.</p><div class="formationArrowTools"><button type="button" class="btn ${arrowStatus?'primary':'ghost'}" data-form-draw-arrow="true">${arrowStatus?'Cancel drawing':'↗ '+(arrow?'Move arrow':'Draw arrow')}</button><button type="button" class="btn" data-form-remove-arrow="true" ${arrow?'':'disabled'}>Remove arrow</button></div><div class="formationCoordsInput"><label>Destination X %<input id="formationArrowX" inputmode="decimal" type="number" min="5" max="95" step="1" value="${Math.round(target.x)}"></label><label>Destination Y %<input id="formationArrowY" inputmode="decimal" type="number" min="5" max="94" step="1" value="${Math.round(target.y)}"></label><button type="button" class="btn small" data-form-set-arrow="true">Set destination</button></div><p class="formationStatus" role="status">${arrowStatus?'Now tap a destination on the court for Rotation '+r+'.':arrow?'Arrow saved for this player in Rotation '+r+'.':'No movement arrow for this spot yet.'}</p></div>`;
+    $('formationCards').querySelectorAll('.formationGroup').forEach(g=>g.classList.toggle('selected',Number(g.dataset.formationRotation)===selected.rotation&&g.dataset.formationSlot===selected.slot));
+  }
+  function updateFormationBackups(kind,r,slot,ids){
+    state.formationBackupsByRotation??={serve:{},receive:{}};
+    state.formationBackupsByRotation[kind]??={};
+    state.formationBackupsByRotation[kind][r]??={};
+    state.formationBackupsByRotation[kind][r][slot]=[...new Set(ids)].filter(id=>isValidRosterId(id)).slice(0,34);
+    persist();renderFormationEditor();renderGame();
+  }
+  function updateFormationArrow(kind,r,slot,x,y){
+    if(!Number.isFinite(x)||!Number.isFinite(y))return;
+    const clamped={x:Math.max(5,Math.min(95,Math.round(x*10)/10)),y:Math.max(5,Math.min(94,Math.round(y*10)/10))};
+    state.formationArrows??={serve:{},receive:{}};
+    state.formationArrows[kind]??={};state.formationArrows[kind][r]??={};
+    state.formationArrows[kind][r][slot]=clamped;
+    formationArrowPlacement=null;persist();renderFormationEditor();renderGame();
+  }
+  function moveFormationSpot(kind,r,slot,x,y){
+    state.formationPositions??={serve:{},receive:{}};
+    state.formationPositions[kind]??={};state.formationPositions[kind][r]??={};
+    state.formationPositions[kind][r][slot]={x:Math.max(13,Math.min(87,Math.round(x*10)/10)),y:Math.max(10,Math.min(83,Math.round(y*10)/10))};
+    persist();
+  }
+  $('planFormationTabs').addEventListener('click',e=>{
+    const btn=e.target.closest('button[data-formation-view]');if(btn)setFormationTab(btn.dataset.formationView);
+  });
+  let formationDrag=null;
+  let movedRecently=false;
+  $('formationCards').addEventListener('pointerdown',e=>{
+    if(formationArrowPlacement)return;
+    const group=e.target.closest('.formationGroup');if(!group)return;
+    const board=group.closest('.formationCourt');
+    if(!board)return;
+    formationSelected={rotation:Number(board.dataset.r),slot:group.dataset.formationSlot};
+    renderFormationSelected();
+    formationDrag={id:e.pointerId,group,board,moved:false,initialX:e.clientX,initialY:e.clientY};
+    group.setPointerCapture?.(e.pointerId);e.preventDefault();
+  });
+  $('formationCards').addEventListener('pointermove',e=>{
+    const d=formationDrag;
+    if(!d||d.id!==e.pointerId)return;
+    if(Math.hypot(e.clientX-d.initialX,e.clientY-d.initialY)>4)d.moved=true;
+    if(!d.moved)return;
+    const rect=d.board.getBoundingClientRect();
+    const x=Math.max(13,Math.min(87,(e.clientX-rect.left)/rect.width*100));
+    const y=Math.max(10,Math.min(83,(e.clientY-rect.top)/rect.height*100));
+    d.group.style.left=x+'%';d.group.style.top=y+'%';
+  });
+  function completeFormationDrag(e){
+    const d=formationDrag;if(!d||d.id!==e.pointerId)return;
+    formationDrag=null;
+    if(d.moved){
+      movedRecently=true;setTimeout(()=>{movedRecently=false},250);
+      const boardRect=d.board.getBoundingClientRect();
+      const x=(e.clientX-boardRect.left)/boardRect.width*100;
+      const y=(e.clientY-boardRect.top)/boardRect.height*100;
+      moveFormationSpot(d.board.dataset.kind,Number(d.board.dataset.r),d.group.dataset.formationSlot,x,y);
+      renderFormationEditor();renderGame();
+    }
+  }
+  $('formationCards').addEventListener('pointerup',completeFormationDrag);
+  $('formationCards').addEventListener('pointercancel',e=>{formationDrag=null;renderFormationEditor()});
+  $('formationCards').addEventListener('click',e=>{
+    if(movedRecently){movedRecently=false;return}
+    if(formationArrowPlacement){
+      const board=e.target.closest('.formationCourt');
+      if(!board)return;
+      const target=formationArrowPlacement;
+      if(Number(board.dataset.r)!==target.rotation||board.dataset.kind!==target.kind){return}
+      const rect=board.getBoundingClientRect();
+      updateFormationArrow(target.kind,target.rotation,target.slot,(e.clientX-rect.left)/rect.width*100,(e.clientY-rect.top)/rect.height*100);
+      return;
+    }
+    const group=e.target.closest('.formationGroup');if(!group)return;
+    formationSelected={rotation:Number(group.dataset.formationRotation),slot:group.dataset.formationSlot};renderFormationSelected();
+  });
+  $('formationCards').addEventListener('keydown',e=>{
+    const group=e.target.closest('.formationGroup');if(!group)return;
+    const key=e.key;
+    if(key==='Enter'||key===' '){e.preventDefault();formationSelected={rotation:Number(group.dataset.formationRotation),slot:group.dataset.formationSlot};renderFormationSelected();return}
+    const offsets={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]};
+    if(offsets[key]){
+      e.preventDefault();const r=Number(group.dataset.formationRotation),slot=group.dataset.formationSlot;
+      const o=formationRenderedView(r).occupants.find(o=>o.id===slot),pos=formationCoords(planFormationView,r,o);
+      formationSelected={rotation:r,slot};moveFormationSpot(planFormationView,r,slot,pos.x+offsets[key][0],pos.y+offsets[key][1]);renderFormationEditor();
+      const same=$('formationCards').querySelector(`[data-formation-rotation="${r}"][data-formation-slot="${slot}"]`);same?.focus();
+    }
+  });
+  $('formationSelected').addEventListener('click',e=>{
+    const slot=formationSelected.slot,v=formationRenderedView(formationSelected.rotation);
+    const o=displayedOccupants(v).find(o=>o.id===slot);if(!o)return;
+    const kind=planFormationView,r=formationSelected.rotation;
+    const existing=formationAlternateIds(o,v,false,kind,r);
+    const rm=e.target.closest('[data-form-remove]');if(rm){updateFormationBackups(kind,r,slot,existing.filter(id=>id!==rm.dataset.formRemove));return}
+    if(e.target.closest('[data-form-clear-names]')){updateFormationBackups(kind,r,slot,[]);return}
+    if(e.target.closest('[data-form-add]')){
+      const id=$('formationAddName')?.value||'';
+      if(!id||!isValidRosterId(id)||id===o.shownAthlete||v.playing.has(id))return;
+      updateFormationBackups(kind,r,slot,[...existing,id]);return;
+    }
+    if(e.target.closest('[data-form-draw-arrow]')){
+      if(formationArrowPlacement?.kind===kind&&formationArrowPlacement.rotation===r&&formationArrowPlacement.slot===slot){formationArrowPlacement=null}
+      else formationArrowPlacement={kind,rotation:r,slot};
+      renderFormationEditor();return;
+    }
+    if(e.target.closest('[data-form-remove-arrow]')){
+      delete state.formationArrows?.[kind]?.[r]?.[slot];formationArrowPlacement=null;
+      persist();renderFormationEditor();renderGame();return;
+    }
+    if(e.target.closest('[data-form-set-arrow]')){
+      const x=Number($('formationArrowX')?.value),y=Number($('formationArrowY')?.value);
+      if(!Number.isFinite(x)||!Number.isFinite(y)||$('formationArrowX')?.value===''||$('formationArrowY')?.value==='')return;
+      updateFormationArrow(kind,r,slot,x,y);return;
+    }
+    const nudge=e.target.closest('[data-form-nudge]');if(nudge){
+      const delta={left:[-3,0],right:[3,0],up:[0,-3],down:[0,3]}[nudge.dataset.formNudge];if(!delta)return;
+      const pos=formationCoords(planFormationView,formationSelected.rotation,o);
+      moveFormationSpot(planFormationView,formationSelected.rotation,slot,pos.x+delta[0],pos.y+delta[1]);renderFormationEditor();renderGame();return;
+    }
+    if(e.target.closest('[data-form-reset-spot]')){
+      delete state.formationPositions?.[planFormationView]?.[formationSelected.rotation]?.[slot];
+      persist();renderFormationEditor();renderGame();
+    }
+  });
+  $('formationReset').addEventListener('click',()=>{
+    if(!confirm('Reset ALL six player locations in the '+(planFormationView==='serve'?'Serve':'Serve Receive')+' tab? Movement arrows and extra names will stay.'))return;
+    state.formationPositions[planFormationView]={};persist();renderFormationEditor();renderGame();
+  });
+  function renderGameFormationViews(){
+    const kind=gameFormationView;
+    $('gameSixGrid').hidden=kind!=='rotation';
+    $('gameFormations').hidden=kind==='rotation';
+    $('gameFormationHint').hidden=kind==='rotation';
+    root.querySelectorAll('[data-game-formation]').forEach(b=>{b.classList.toggle('active',b.dataset.gameFormation===kind);b.setAttribute('aria-pressed',String(b.dataset.gameFormation===kind))});
+    if(kind==='rotation'||!game.active)return;
+    $('gameFormations').innerHTML=Array.from({length:6},(_,i)=>{
+      const v=gameView(i);
+      return formationBoardHtml(v,v.rotation,kind,true,false,i===0?'NOW':'Next +'+i);
+    }).join('');
+  }
+  $('gameFormationTabs').addEventListener('click',e=>{
+    const button=e.target.closest('button[data-game-formation]');if(!button)return;
+    gameFormationView=button.dataset.gameFormation;renderGameFormationViews();
+  });
+
+  function renderAll(){renderStarterCards();renderLiberoSetup();renderLiberoCurrent();renderBackupSetup();renderNav();renderMainCourt();renderSubControls();renderBench();renderMini();renderRotationDiagramEditor();renderFormationEditor();renderHistory();renderGame();}
+  function updateStarter(slot,id){
+    if(!SLOTS.some(s=>s.id===slot)||(id!==''&&!isValidRosterId(id)))return;
+    if(id&&Object.values(state.liberos).includes(id)){msg('This player is designated as a libero. Clear that libero assignment first.',true);renderStarterCards();return}
+    if(state.starters[slot]===id)return;
+    if(Object.values(state.subs).some(arr=>arr.length>0) && !confirm('Changing your starting lineup will clear the substitutions you planned. Continue?')){renderStarterCards();return}
+    const previous=state.starters[slot]||'';
+    const other=Object.keys(state.starters).find(k=>k!==slot&&id&&state.starters[k]===id);
+    if(other)state.starters[other]=previous;
+    state.starters[slot]=id;
+    // A player who becomes a starter cannot simultaneously be listed as a bench backup.
+    for(const s of SLOTS)state.spotAlternates[s.id]=(state.spotAlternates?.[s.id]||[]).filter(p=>!Object.values(state.starters).includes(p));
+    state.subs={};clearMsg();persist();renderAll();
+  }
+  $('starterCards').addEventListener('change',e=>{const sel=e.target.closest('select[data-slot]');if(sel)updateStarter(sel.dataset.slot,sel.value)});
+  $('backupRows').addEventListener('click',e=>{
+    const add=e.target.closest('button[data-add-backup]');
+    if(add){
+      const slot=add.dataset.addBackup;
+      const select=$('backupRows').querySelector(`select[data-backup-select="${slot}"]`);
+      const id=select?.value||'';
+      if(!SLOTS.some(s=>s.id===slot)||!isValidRosterId(id))return;
+      if(Object.values(state.starters).includes(id)||Object.values(state.liberos).includes(id)){
+        msg('Choose a non-libero player who is not in your starting six.',true);return;
+      }
+      state.spotAlternates[slot]??=[];
+      if(!state.spotAlternates[slot].includes(id))state.spotAlternates[slot].push(id);
+      persist();renderAll();clearMsg();return;
+    }
+    const remove=e.target.closest('button[data-remove-backup]');
+    if(remove){
+      const slot=remove.dataset.removeBackup, id=remove.dataset.athlete;
+      if(!SLOTS.some(s=>s.id===slot))return;
+      state.spotAlternates[slot]=(state.spotAlternates[slot]||[]).filter(p=>p!==id);
+      persist();renderAll();clearMsg();
+    }
+  });
+  $('clearStarters').addEventListener('click',()=>{
+    if(Object.values(state.starters).every(id=>!id))return;
+    if(!confirm('Clear all six starting spots and any substitutions? Your roster names will stay.'))return;
+    state.starters=Object.fromEntries(SLOTS.map(s=>[s.id,'']));state.subs={};state.rotation=1;persist();renderAll();msg('Starting six cleared. Choose any six players from your roster.');
+  });
+  $('rosterRows').addEventListener('input',e=>{
+    const input=e.target.closest('input[data-field]');if(!input)return;
+    const row=input.closest('[data-player]');const p=rosterPlayer(row.dataset.player);if(!p)return;
+    p[input.dataset.field]=input.value.slice(0,input.dataset.field==='name'?30:6);
+    persist();renderAll();
+  });
+  $('addPlayer').addEventListener('click',()=>{
+    if(state.roster.length>=40)return;let i=1;while(state.roster.some(p=>p.id==='a'+i))i++;
+    state.roster.push({id:'a'+i,name:'',jersey:''});persist();renderRoster();renderAll();
+  });
+  $('removePlayer').addEventListener('click',()=>{
+    if(state.roster.length<=6)return;
+    const target=state.roster[state.roster.length-1];if(Object.values(state.starters).includes(target.id)||Object.values(state.subs).some(a=>a.some(ev=>ev.in===target.id))||Object.values(state.liberos).includes(target.id))return;
+    state.roster.pop();
+    for(const slot of SLOTS)if(state.formationBackups?.[slot.id])state.formationBackups[slot.id]=state.formationBackups[slot.id].filter(id=>id!==target.id);
+    for(const slot of SLOTS)state.spotAlternates[slot.id]=(state.spotAlternates?.[slot.id]||[]).filter(id=>id!==target.id);
+    persist();renderRoster();renderAll();
+  });
+  $('liberoSetupFields').addEventListener('change',e=>{
+    const sel=e.target.closest('select[data-libero-designation]');if(!sel)return;
+    const key=sel.dataset.liberoDesignation, id=sel.value;
+    if(!['l1','l2'].includes(key))return;
+    if(id && (!isValidRosterId(id)||Object.values(state.starters).includes(id)||Object.values(state.subs).some(arr=>arr.some(ev=>ev.in===id))||state.liberos[key==='l1'?'l2':'l1']===id)){
+      msg('Pick an available bench player who is not already assigned.',true);renderLiberoSetup();return;
+    }
+    state.liberos[key]=id;
+    if(id)for(const s of SLOTS)state.spotAlternates[s.id]=(state.spotAlternates?.[s.id]||[]).filter(p=>p!==id);
+    if(!id){for(let r=1;r<=6;r++)if(state.liberoByRotation[r]===key)state.liberoByRotation[r]='';}
+    persist();renderAll();clearMsg();
+  });
+  $('liberoCurrent').addEventListener('change',e=>{
+    const key=e.target.value;
+    if(key && !state.liberos[key])return;
+    state.liberoByRotation[state.rotation]=key;persist();renderAll();clearMsg();
+  });
+  function setRotation(n){state.rotation=Math.max(1,Math.min(6,Number(n)||1));clearMsg();persist();renderAll()}
+  $('rotationButtons').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)setRotation(b.dataset.r)});
+  $('previous').addEventListener('click',()=>setRotation(state.rotation-1));
+  $('next').addEventListener('click',()=>setRotation(state.rotation+1));
+  $('sixGrid').addEventListener('click',e=>{
+    const player=e.target.closest('[data-mini-slot]');
+    if(player){
+      rotationDiagramSelected={rotation:Number(player.dataset.miniRotation),slot:player.dataset.miniSlot};
+      renderRotationDiagramEditor();
+      $('rotationEditor').scrollIntoView({block:'nearest',behavior:'smooth'});
+      return;
+    }
+    const b=e.target.closest('button[data-rotation]');
+    if(b){setRotation(b.dataset.rotation);$('mainRotationTitle').scrollIntoView({block:'center',behavior:'smooth'})}
+  });
+  $('makeSub').addEventListener('click',()=>{
+    if(Object.values(state.starters).some(id=>!id)){msg('Choose all six starters before making substitutions.',true);return}
+    const slot=$('subOut').value, incoming=$('subIn').value;
+    if(!SLOTS.some(s=>s.id===slot)||!isValidRosterId(incoming)){msg('Choose a player coming off and a player from the bench.',true);return}
+    const view=getCurrent();if(view.occupants.some(o=>o.athlete===incoming)||Object.values(state.liberos).includes(incoming)){msg('Choose an eligible non-libero player who is not already assigned to a starting spot.',true);return}
+    state.subs[state.rotation]??=[];
+    if(state.subs[state.rotation].some(e=>e.slot===slot)){msg('You have already substituted that spot this rotation. Undo the existing substitution first.',true);return}
+    state.subs[state.rotation].push({slot,in:incoming});
+    if(simulate().some(v=>v.invalid.length)){
+      state.subs[state.rotation].pop();
+      msg('That change conflicts with a substitution you already planned in a later rotation. Undo or change the later substitution first.',true);
+      return;
+    }
+    persist();renderAll();msg(playerName(incoming)+' is on the court starting in Rotation '+state.rotation+'.');
+  });
+  $('subList').addEventListener('click',e=>{
+    const button=e.target.closest('button[data-undo]');if(!button)return;
+    const num=Number(button.dataset.undo);const entries=state.subs[state.rotation]||[];
+    if(!Number.isInteger(num)||num<0||num>=entries.length)return;
+    // Prevent impossible future lineups caused by restoring an earlier occupant.
+    const removed=entries.splice(num,1)[0];
+    if(simulate().some(v=>v.invalid.length)){entries.splice(num,0,removed);msg('Undo later substitutions first to keep the same athlete from appearing twice.',true);return}
+    persist();renderAll();msg('Substitution undone.');
+  });
+  $('exportPlan').addEventListener('click',()=>{
+    const payload={...state,exportedAt:new Date().toISOString(),description:'Volleyball Rotation Planner · 4–2 lineups, custom formation names and contact arrows'};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='volleyball_rotation_lineup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    msg('Downloaded your lineup. Upload this file here if you want me to make further changes.');
+  });
+  $('importPlan').addEventListener('click',()=>$('importInput').click());
+  $('importInput').addEventListener('change',async e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    try{if(file.size>250000)throw Error('File too large.');const loaded=validState(JSON.parse(await file.text()));
+      if(!confirm('Replace the current lineup with the lineup from this file?'))return;
+      state=loaded;persist();renderRoster();renderAll();msg('Saved lineup loaded successfully.');
+    }catch(error){msg('Could not load that lineup: '+error.message,true)}finally{e.target.value=''}
+  });
+
+  // Two-page handout: three rotations per page, with Rotationally / Serve / Receive side by side.
+  // Preserve custom saved spots, extra names and real arrowheads.
+  function printRotationalBoardHtml(view){
+    const shown=displayedOccupants(view);
+    const groups=shown.filter(o=>!state.formationHiddenByRotation?.rotation?.[view.rotation]?.[o.id]).map(o=>{
+      const p=FORM_DEF[o.currentZone];
+      const extras=formationAlternateIds(o,view,false,'rotation',view.rotation);
+      const extrasHtml=extras.slice(0,3).map(id=>`<span class="formationAlt">${escapeHtml(playerName(id))}</span>`).join('');
+      const extraMore=extras.length>3?`<span class="formationExtra">+${extras.length-3} more</span>`:'';
+      return `<div class="formationGroup" style="left:${p.x}%;top:${p.y}%"><span class="formationCircle ${escapeHtml(o.shownColor)}">${escapeHtml(o.shownRole)}</span><span class="formationFirst">${escapeHtml(playerName(o.shownAthlete))}</span>${extrasHtml}${extraMore}</div>`;
+    }).join('');
+    return `<section class="formationCard"><div class="formationCourt"><div class="formationWood"></div><div class="formationNet"></div><div class="formationTen"></div><div class="formationEnd"></div><span class="formationNetLabel">NET</span>${groups}</div></section>`;
+  }
+  // Original handout format: a single rotation per page, three large courts across.
+  // Draw from the coach's saved formation coordinates and names, not a screenshot.
+  function buildPrintSheets(){
+    const views=simulate();
+    $('printSheets').innerHTML=views.map(v=>{
+      const r=v.rotation;
+      return `<article class="printRotationPage"><header class="printPageTitle"><h2>Rotation ${r}</h2><span>VOLLEYBALL ROTATION PLANNER</span></header><div class="printViewRow"><div class="printView"><h3>Rotationally</h3>${printRotationalBoardHtml(v)}</div><div class="printView"><h3>Serve</h3>${formationBoardHtml(v,r,'serve',false,false)}</div><div class="printView"><h3>Serve Receive</h3>${formationBoardHtml(v,r,'receive',false,false)}</div></div></article>`;
+    }).join('');
+  }
+  window.addEventListener('beforeprint',buildPrintSheets);
+  $('printPlan').addEventListener('click',()=>{buildPrintSheets();window.print();});
+  $('resetPlan').addEventListener('click',()=>{
+    if(!confirm('Reset all names, starters and substitutions? This cannot be undone unless you downloaded a backup.'))return;
+    state=defaultState();game=freshGame();persistGame();persist();renderRoster();renderAll();clearMsg();$('rosterDetails').open=false;
+  });
+
+  // Game-day tracker: independent live set state (never mutates the planner's starter template).
+  const GAME_STORE='volleyball-live-game-day-v1';
+  const freshGame=(number=1,archives=[])=>({active:false,setNumber:number,rotation:1,steps:0,liveSlots:{},liberoSlot:'',liberoKey:'',subCount:0,score:{us:0,them:0},log:[],undo:[],archives});
+  function loadGame(){
+    try{const data=JSON.parse(localStorage.getItem(GAME_STORE)||'null');return sanitizedGame(data)}catch(e){return freshGame()}
+  }
+  function sanitizedGame(raw){
+    if(!raw||typeof raw!=='object')return freshGame();
+    const game=freshGame();
+    game.active=!!raw.active;
+    game.setNumber=Math.min(30,Math.max(1,Math.trunc(Number(raw.setNumber)||1)));
+    game.rotation=Math.min(6,Math.max(1,Math.trunc(Number(raw.rotation)||1)));
+    game.steps=Math.min(1000,Math.max(0,Math.trunc(Number(raw.steps)||0)));
+    game.liveSlots={};
+    for(const slot of SLOTS){const id=String(raw.liveSlots?.[slot.id]||'');game.liveSlots[slot.id]=rosterPlayer(id)?id:''}
+    const all=Object.values(game.liveSlots).filter(Boolean);
+    if(game.active&&(all.length!==6||new Set(all).size!==6))throw Error('Live lineup has missing or duplicate athletes');
+    game.liberoSlot=SLOTS.some(s=>s.id===raw.liberoSlot&&s.color==='middle')?raw.liberoSlot:'';
+    game.liberoKey=['l1','l2'].includes(raw.liberoKey)?raw.liberoKey:'';
+    if(!game.liberoSlot||!state.liberos[game.liberoKey]||[2,3,4].includes(nextZone(SLOTS.find(s=>s.id===game.liberoSlot).zone,game.steps))){game.liberoSlot='';game.liberoKey=''}
+    game.subCount=Math.min(100,Math.max(0,Math.trunc(Number(raw.subCount)||0)));
+    for(const key of ['us','them'])game.score[key]=Math.min(200,Math.max(0,Math.trunc(Number(raw.score?.[key])||0)));
+    game.log=Array.isArray(raw.log)?raw.log.filter(e=>e&&typeof e.msg==='string').slice(-250).map(e=>({msg:e.msg.slice(0,300),at:String(e.at||'').slice(0,35)})):[];
+    game.undo=Array.isArray(raw.undo)?raw.undo.slice(-35).filter(x=>x&&typeof x==='object'):[];
+    game.archives=Array.isArray(raw.archives)?raw.archives.slice(-20).map(a=>({setNumber:Math.min(30,Math.max(1,Number(a.setNumber)||1)),score:{us:Math.max(0,Number(a.score?.us)||0),them:Math.max(0,Number(a.score?.them)||0)},log:Array.isArray(a.log)?a.log.slice(-100):[]})):[];
+    return game;
+  }
+  let game=loadGame();
+  let plannerMode=game.active?'game':'plan';
+  function persistGame(){try{localStorage.setItem(GAME_STORE,JSON.stringify(game))}catch(e){$('gameToast').textContent='Browser storage unavailable. Download a match backup to keep your progress.';$('gameToast').className='toast show bad'}}
+  function changeMode(next){
+    plannerMode=next;
+    const onGame=next==='game';
+    ['planMain','planOverview','planHistory','planTools','planFooter'].forEach(id=>$(id).hidden=onGame);
+    $('gameMode').hidden=!onGame;
+    for(const [id,active] of [['modePlan',!onGame],['modeGame',onGame]]){$(id).classList.toggle('chosen',active);$(id).setAttribute('aria-pressed',String(active))}
+    if(onGame)renderGame();
+  }
+  function gameView(step=0){
+    const n=game.steps+step;const rot=nextRotNum(game.rotation,step);
+    const occupants=SLOTS.map(s=>({...s,athlete:game.liveSlots[s.id],currentZone:nextZone(s.zone,n),shownAthlete:game.liveSlots[s.id],shownRole:s.role,shownColor:s.color}));
+    if(step===0&&game.liberoSlot&&state.liberos[game.liberoKey]){
+      const mid=occupants.find(o=>o.id===game.liberoSlot);
+      if(mid && [1,5,6].includes(mid.currentZone)){
+        mid.shownAthlete=state.liberos[game.liberoKey];mid.shownRole=game.liberoKey.toUpperCase();mid.shownColor='libero';
+      }
+    }
+    const onCourt=new Set(occupants.map(o=>o.shownAthlete).filter(Boolean));
+    return {rotation:rot,occupants,onCourt};
+  }
+  function nextRotNum(from,offset){return ((from-1+offset)%6+6)%6+1}
+  function doGameAction(name,fn){
+    const snapshot=JSON.stringify({active:game.active,setNumber:game.setNumber,rotation:game.rotation,steps:game.steps,liveSlots:game.liveSlots,liberoSlot:game.liberoSlot,liberoKey:game.liberoKey,subCount:game.subCount,score:game.score,log:game.log});
+    const copy=JSON.parse(snapshot);
+    const message=fn();
+    if(message===false)return;
+    game.undo.push(copy);if(game.undo.length>35)game.undo.shift();
+    game.log.push({msg:name,at:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})});
+    if(game.log.length>250)game.log.shift();
+    persistGame();renderGame();if(message)gameMsg(message);
+  }
+  function gameMsg(message,bad=false){const node=$('gameToast');node.textContent=message;node.className='toast show '+(bad?'bad':'good')}
+  function clearGameMsg(){const n=$('gameToast');n.textContent='';n.className='toast'}
+  function startSet(){
+    const players=Object.values(state.starters).filter(Boolean);
+    if(players.length!==6||new Set(players).size!==6){$('gameStartHint').textContent='Choose all six starting players in Plan lineup first.';return}
+    game.active=true;game.rotation=1;game.steps=0;game.liveSlots={...state.starters};game.liberoKey='';game.liberoSlot='';game.subCount=0;game.score={us:0,them:0};game.log=[{msg:'Set '+game.setNumber+' started with the selected starting six',at:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}];game.undo=[];
+    persistGame();changeMode('game');renderGame();clearGameMsg();
+  }
+  function gameAlternateIds(o,view){
+    const ids=[...new Set([...(associatedSpotPlayers(o.id)||[]),...(o.color==='middle'&&[1,5,6].includes(o.currentZone)?Object.values(state.liberos).filter(Boolean):[])])];
+    return ids.filter(id=>id!==o.shownAthlete&&rosterPlayer(id)&&!view.onCourt.has(id));
+  }
+  function renderGame(){
+    if(!$('gameMode'))return;
+    const active=game.active;
+    $('gameWelcome').hidden=active;$('gameActive').hidden=!active;
+    $('gameWelcomeHeading').textContent='Ready for Set '+game.setNumber+'?';
+    $('startGame').textContent='Start Set '+game.setNumber;
+    $('gameStartHint').textContent=Object.values(state.starters).filter(Boolean).length===6?'Your current six from Plan lineup will start this set.':'Choose six starters in Plan lineup before starting.';
+    if(!active){renderGameArchive();return}
+    $('gameSet').textContent=game.setNumber;$('gameRot').textContent=game.rotation+' of 6';$('gameSubCount').textContent=game.subCount;
+    $('liveSetLabel').textContent='Set '+game.setNumber;
+    $('gameScoreUs').textContent=game.score.us;$('gameScoreThem').textContent=game.score.them;
+    $('gameUndo').disabled=game.undo.length===0;
+    const v=gameView();const g=$('gameCourtPlayers');g.replaceChildren();
+    for(const o of v.occupants){
+      const [x,y]=zonePoint[o.currentZone];const gp=svgEl('g',{tabindex:0,role:'button','data-game-slot':o.id,'aria-label':'Select '+playerName(o.shownAthlete)+' at '+o.shownRole+' for substitution',style:'cursor:pointer'});
+      gp.appendChild(svgEl('circle',{cx:x,cy:y,r:26,fill:COLORS[o.shownColor],stroke:o.id===$('gameSubOut').value?'#164b67':'white','stroke-width':3}));
+      gp.appendChild(svgEl('text',{x,y:y+5,'text-anchor':'middle','font-size':13,'font-weight':850,fill:'white','pointer-events':'none'},o.shownRole));
+      gp.appendChild(svgEl('text',{x,y:y+46,'text-anchor':'middle','font-size':12,'font-weight':850,fill:'#263f51','pointer-events':'none'},shortName(o.shownAthlete,13)));
+      const p=rosterPlayer(o.shownAthlete);if(p?.jersey)gp.appendChild(svgEl('text',{x:x+28,y:y-23,'text-anchor':'middle','font-size':10,'font-weight':850,fill:'#264c61','pointer-events':'none'},'#'+p.jersey));
+      g.appendChild(gp);
+    }
+    // The active middle is temporarily shown as a libero, but a regular substitute
+    // cannot replace her before the libero has returned to the bench.
+    const allowed=v.occupants.filter(o=>!(game.liberoSlot===o.id&&game.liberoKey));
+    const prev=$('gameSubOut').value;
+    $('gameSubOut').innerHTML=allowed.map(o=>`<option value="${escapeHtml(o.id)}">${escapeHtml(playerName(o.athlete))} · ${o.role}</option>`).join('');
+    if(allowed.some(o=>o.id===prev))$('gameSubOut').value=prev;
+    refreshGameBenchAndSubs(v);
+    const backMiddle=v.occupants.find(o=>o.color==='middle'&&[1,5,6].includes(o.currentZone));
+    const currentKey=game.liberoKey;
+    $('gameLiveLibero').innerHTML='<option value="">No libero — middle on court</option>'+['l1','l2'].filter(k=>state.liberos[k]).map(k=>`<option value="${k}" ${k===currentKey?'selected':''}>${k.toUpperCase()} · ${escapeHtml(playerName(state.liberos[k]))}</option>`).join('');
+    $('gameLiveLibero').disabled=!backMiddle;
+    $('gameLiberoHint').textContent=backMiddle?`Back-row middle: ${playerName(backMiddle.athlete)} (Zone ${backMiddle.currentZone}). Select a libero to replace her.`:'No back-row middle is available in this formation.';
+    const bench=state.roster.filter(p=>!v.onCourt.has(p.id)&&(p.name.trim()||p.jersey.trim()));
+    $('gameBench').innerHTML=bench.map(p=>`<span class="benchTag">${escapeHtml(playerName(p.id))}${Object.values(state.liberos).includes(p.id)?' · L':Object.values(game.liveSlots).includes(p.id)?' · middle out for libero':''}</span>`).join('')||'<span class="hint">No bench players</span>';
+    $('gameHistory').innerHTML=game.log.slice(-8).reverse().map(ev=>`<div class="gameEvent"><span>${escapeHtml(ev.msg)}</span><time>${escapeHtml(ev.at)}</time></div>`).join('');
+    const future=Array.from({length:6},(_,i)=>gameView(i));
+    $('gameSixGrid').innerHTML=future.map((view,i)=>{
+      const ordered=ZONES.map(z=>view.occupants.find(o=>o.currentZone===z));
+      return `<div class="miniCard ${i===0?'gameCurrent':''}"><div class="miniTop"><strong>${i===0?'Now · ':'+'+i+' · '}Rotation ${view.rotation}</strong><span class="${i===0?'gameCurrentTag':''}">${i===0?'ON COURT':'Projection'}</span></div><div class="miniCourt"><div class="miniNet"></div><div class="mini10"></div><div class="miniPlayers">${ordered.map(o=>`<div class="miniSpot"><span class="miniRole ${o.shownColor}">${escapeHtml(o.shownRole)}</span><div class="miniNames"><span class="miniCurrent">${escapeHtml(playerName(o.shownAthlete))}</span>${gameAlternateIds(o,view).map(id=>`<span class="miniAlternate">${escapeHtml(playerName(id))}</span>`).join('')}</div></div>`).join('')}</div></div></div>`;
+    }).join('');
+    renderGameArchive();renderGameFormationViews();
+  }
+  function refreshGameBenchAndSubs(view=gameView()){
+    const chosen=$('gameSubIn').value;
+    const nonLib=new Set(Object.values(state.liberos).filter(Boolean));
+    const occupiedByLineup=new Set(Object.values(game.liveSlots));
+    const bench=state.roster.filter(p=>!occupiedByLineup.has(p.id)&&!view.onCourt.has(p.id)&&!nonLib.has(p.id)&&(p.name.trim()||p.jersey.trim()));
+    $('gameSubIn').innerHTML=bench.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(playerName(p.id))}</option>`).join('')||'<option value="">No eligible bench athletes</option>';
+    if(bench.some(p=>p.id===chosen))$('gameSubIn').value=chosen;
+    $('gameMakeSub').disabled=!bench.length||!$('gameSubOut').value;
+    const spot=SLOTS.find(s=>s.id===$('gameSubOut').value);
+    if(spot){
+      const o=view.occupants.find(o=>o.id===spot.id);
+      const backups=gameAlternateIds(o,view).filter(id=>!nonLib.has(id));
+      $('gameBackupHint').innerHTML=backups.length?'<strong>Listed for this spot:</strong> '+backups.map(id=>escapeHtml(playerName(id))).join(' · '):'Any available non-libero bench player can be selected.';
+    }else $('gameBackupHint').textContent='';
+  }
+  function renderGameArchive(){
+    $('gameArchives').innerHTML=game.archives.length?`<h3 style="margin-top:16px">Finished sets</h3>${game.archives.map(a=>`<details><summary>Set ${a.setNumber} · ${a.score.us}–${a.score.them} · ${a.log.length} changes</summary><div class="gameLog" style="padding:9px 0">${a.log.map(x=>`<div class="gameEvent"><span>${escapeHtml(x.msg)}</span><time>${escapeHtml(x.at)}</time></div>`).join('')}</div></details>`).join('')}`:'';
+  }
+  function saveGameFile(){
+    const payload={fileType:'volleyball-game-day-backup',schema:1,planner:state,game,exportedAt:new Date().toISOString()};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;
+    a.download='volleyball_match_set_'+game.setNumber+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    if(game.active)gameMsg('Match backup downloaded. Store it somewhere you can find it before your next game.');
+  }
+  $('modePlan').addEventListener('click',()=>changeMode('plan'));
+  $('modeGame').addEventListener('click',()=>changeMode('game'));
+  $('goPlan').addEventListener('click',()=>changeMode('plan'));
+  $('startGame').addEventListener('click',startSet);
+  $('gameSubOut').addEventListener('change',()=>refreshGameBenchAndSubs());
+  $('gameSubIn').addEventListener('change',()=>clearGameMsg());
+  function selectCourtSlot(ev){
+    const gp=ev.target.closest('[data-game-slot]');if(!gp)return;
+    const id=gp.getAttribute('data-game-slot');
+    if(game.liberoSlot===id&&game.liberoKey){gameMsg('Remove the libero replacement before making a regular substitution at this spot.',true);return}
+    $('gameSubOut').value=id;refreshGameBenchAndSubs();clearGameMsg();
+    gp.querySelector('circle')?.setAttribute('stroke','#1b4c67');
+  }
+  $('gameCourtPlayers').addEventListener('click',selectCourtSlot);
+  $('gameCourtPlayers').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-game-slot]')){e.preventDefault();selectCourtSlot(e)}});
+  $('gameMakeSub').addEventListener('click',()=>{
+    if(!game.active)return;
+    const slot=$('gameSubOut').value, incoming=$('gameSubIn').value;
+    const s=SLOTS.find(x=>x.id===slot),v=gameView();
+    if(!s||!isValidRosterId(incoming)||v.onCourt.has(incoming)||Object.values(game.liveSlots).includes(incoming)||Object.values(state.liberos).includes(incoming)){gameMsg('Choose a player on court and an available non-libero player from the bench.',true);return}
+    if(game.liberoSlot===slot&&game.liberoKey){gameMsg('Remove the libero from this position before making a regular substitution.',true);return}
+    const leaving=game.liveSlots[slot];
+    doGameAction(`${playerName(incoming)} IN for ${playerName(leaving)} (${s.role}, Rotation ${game.rotation})`,()=>{
+      game.liveSlots[slot]=incoming;game.subCount++;
+      return `${playerName(incoming)} is now on court for ${playerName(leaving)}.`;
+    });
+  });
+  $('gameLiveLibero').addEventListener('change',e=>{
+    if(!game.active)return;
+    const k=e.target.value;
+    const mid=SLOTS.find(s=>s.color==='middle'&&[1,5,6].includes(nextZone(s.zone,game.steps)));
+    if(k&&!state.liberos[k]){gameMsg('Designate this libero in Plan lineup first.',true);return}
+    if(!mid){gameMsg('No eligible back-row middle in this rotation.',true);return}
+    if(game.liberoKey===k)return;
+    const desc=k?`${k.toUpperCase()} ${playerName(state.liberos[k])} replaces ${playerName(game.liveSlots[mid.id])}`:`${playerName(game.liveSlots[mid.id])} returns for the libero`;
+    doGameAction(desc+' (Rotation '+game.rotation+')',()=>{
+      game.liberoSlot=k?mid.id:'';game.liberoKey=k;
+      return desc;
+    });
+  });
+  $('gameNext').addEventListener('click',()=>{
+    if(!game.active)return;
+    const next=nextRotNum(game.rotation,1);
+    doGameAction('Rotated to Rotation '+next,()=>{
+      game.rotation=next;game.steps++;
+      if(game.liberoSlot){const s=SLOTS.find(x=>x.id===game.liberoSlot);
+        if(s&&[2,3,4].includes(nextZone(s.zone,game.steps))){game.liberoSlot='';game.liberoKey='';}}
+      return 'Players moved to Rotation '+next+'.';
+    });
+  });
+  $('gameUndo').addEventListener('click',()=>{
+    if(!game.undo.length)return;
+    const old=game.undo.pop();const retainedUndo=game.undo,retainedArchive=game.archives;
+    game={...game,...old,undo:retainedUndo,archives:retainedArchive};
+    persistGame();renderGame();gameMsg('Last game action undone.');
+  });
+  $('gameMode').addEventListener('click',e=>{
+    const score=e.target.closest('button[data-score]');if(!score)return;
+    const key=score.dataset.score,delta=Number(score.dataset.delta);
+    if(!game.active||!['us','them'].includes(key)||![-1,1].includes(delta))return;
+    if(delta===-1&&game.score[key]===0)return;
+    // Score changes are reversible as part of the regular undo history.
+    doGameAction(`${key==='us'?'Our team':'Opponent'} score ${delta>0?'+1':'−1'}`,()=>{game.score[key]=Math.max(0,game.score[key]+delta);return null});
+  });
+  $('finishSet').addEventListener('click',()=>{
+    if(!confirm('Finish Set '+game.setNumber+'? The game record will be saved below, and you can choose a new starting six for the next set.'))return;
+    game.archives.push({setNumber:game.setNumber,score:{...game.score},log:[...game.log]});if(game.archives.length>20)game.archives.shift();
+    const next=freshGame(game.setNumber+1,game.archives);game=next;
+    persistGame();changeMode('plan');renderGame();msg('Set completed. Change the starting six if needed, then open Game Day to start Set '+game.setNumber+'.');
+  });
+  $('gameDownload').addEventListener('click',saveGameFile);
+  $('gameExport').addEventListener('click',saveGameFile);
+  $('gameLoad').addEventListener('click',()=>$('gameLoadInput').click());
+  $('gameLoadInput').addEventListener('change',async e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    try{
+      if(file.size>500000)throw Error('This backup file is too large.');
+      const json=JSON.parse(await file.text());if(json.fileType!=='volleyball-game-day-backup'||!json.planner||!json.game)throw Error('Choose a downloaded match backup file.');
+      if(!confirm('Replace your current roster, lineup plan, and live match with this backup?'))return;
+      state=validState(json.planner);game=sanitizedGame(json.game);persist();persistGame();renderRoster();renderAll();changeMode('game');gameMsg('Match backup loaded successfully.');
+    }catch(error){gameMsg('Could not load match: '+error.message,true)}finally{e.target.value=''}
+  });
+  $('gameResetMatch').addEventListener('click',()=>{
+    if(!confirm('Reset the match, including all sets and live substitutions? Your saved roster, lineup template, and backups will remain. Download a match backup first if you want to keep this match history.'))return;
+    game=freshGame();persistGame();renderGame();gameMsg('Match reset. Select your starting lineup and start Set 1.');
+  });
+
+  renderRoster();renderAll();persist();changeMode(plannerMode);
+})();
+</script>
+</body>
+</html>
